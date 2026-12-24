@@ -32,17 +32,48 @@ const tracks: Track[] = [
   {id:"23",title:"The Nights",artist:"Avicii",album:"Stories",src:"",cover:"linear-gradient(135deg,#f7c37a,#e27b54 52%,#513d60)"},
   {id:"24",title:"Waiting for Love",artist:"Avicii",album:"Stories",src:"",cover:"linear-gradient(135deg,#e5bd82,#b96d62 52%,#3e3855)"},
   {id:"25",title:"You're Not Alone",artist:"Michael Jackson",album:"HIStory: Past, Present and Future, Book I",src:"",cover:"linear-gradient(135deg,#a7b9c9,#697a9b 52%,#20243a)"},
+  {id:"26",title:"Queen - Radio Ga Ga",artist:"Queen",album:"The Works",src:"",cover:"linear-gradient(135deg,#b6a0c8,#5c6178 55%,#202433)"},
+  {id:"27",title:"Every Breath You Take",artist:"The Police",album:"Synchronicity",src:"",cover:"linear-gradient(135deg,#c59a75,#5c6178 55%,#202433)"},
+  {id:"28",title:"Faint",artist:"Linkin Park",album:"Meteora",src:"",cover:"linear-gradient(135deg,#a3b7c5,#5c6178 55%,#202433)"},
+  {id:"29",title:"Forever Young",artist:"Alphaville",album:"Forever Young",src:"",cover:"linear-gradient(135deg,#d0a0a5,#5c6178 55%,#202433)"},
+  {id:"30",title:"Smells Like Teen Spirit",artist:"Nirvana",album:"Nevermind",src:"",cover:"linear-gradient(135deg,#b6a77c,#5c6178 55%,#202433)"},
+  {id:"31",title:"Killer Queen",artist:"Queen",album:"Sheer Heart Attack",src:"",cover:"linear-gradient(135deg,#9babc0,#5c6178 55%,#202433)"},
+  {id:"32",title:"Thunderstruck",artist:"AC/DC",album:"The Razors Edge",src:"",cover:"linear-gradient(135deg,#b6a0c8,#5c6178 55%,#202433)"},
+  {id:"33",title:"I Want to Break Free",artist:"Queen",album:"The Works",src:"",cover:"linear-gradient(135deg,#c59a75,#5c6178 55%,#202433)"},
+  {id:"34",title:"Take On Me",artist:"a-ha",album:"Hunting High and Low",src:"",cover:"linear-gradient(135deg,#a3b7c5,#5c6178 55%,#202433)"},
+  {id:"35",title:"7 Years",artist:"Lukas Graham",album:"Lukas Graham",src:"",cover:"linear-gradient(135deg,#d0a0a5,#5c6178 55%,#202433)"},
+  {id:"36",title:"Billie Jean",artist:"Michael Jackson",album:"Thriller",src:"",cover:"linear-gradient(135deg,#b6a77c,#5c6178 55%,#202433)"},
+  {id:"37",title:"Nadaan Parindey",artist:"A.R. Rahman, Mohit Chauhan",album:"Rockstar",src:"",cover:"linear-gradient(135deg,#9babc0,#5c6178 55%,#202433)"},
+  {id:"38",title:"Make You Mine",artist:"PUBLIC",album:"Make You Mine",src:"",cover:"linear-gradient(135deg,#b6a0c8,#5c6178 55%,#202433)"},
+  {id:"39",title:"They Don't Care About Us",artist:"Michael Jackson",album:"HIStory: Past, Present and Future, Book I",src:"",cover:"linear-gradient(135deg,#c59a75,#5c6178 55%,#202433)"},
+  {id:"40",title:"Night Changes",artist:"One Direction",album:"Four",src:"",cover:"linear-gradient(135deg,#a3b7c5,#5c6178 55%,#202433)"},
+  {id:"41",title:"As It Was",artist:"Harry Styles",album:"Harry's House",src:"",cover:"linear-gradient(135deg,#d0a0a5,#5c6178 55%,#202433)"},
+  {id:"42",title:"Someone Like You",artist:"Adele",album:"21",src:"",cover:"linear-gradient(135deg,#b6a77c,#5c6178 55%,#202433)"},
+  {id:"43",title:"Viva La Vida",artist:"Coldplay",album:"Viva la Vida or Death and All His Friends",src:"",cover:"linear-gradient(135deg,#9babc0,#5c6178 55%,#202433)"},
+  {id:"44",title:"Running Up That Hill",artist:"Kate Bush",album:"Hounds of Love",src:"",cover:"linear-gradient(135deg,#b6a0c8,#5c6178 55%,#202433)"},
+  {id:"45",title:"Demons",artist:"Imagine Dragons",album:"Night Visions",src:"",cover:"linear-gradient(135deg,#c59a75,#5c6178 55%,#202433)"},
+  {id:"46",title:"Perfect",artist:"Ed Sheeran",album:"÷ (Divide)",src:"",cover:"linear-gradient(135deg,#a3b7c5,#5c6178 55%,#202433)"},
+  {id:"47",title:"Memories",artist:"Maroon 5",album:"Jordi",src:"",cover:"linear-gradient(135deg,#d0a0a5,#5c6178 55%,#202433)"},
+  {id:"48",title:"Sign of the Times",artist:"Harry Styles",album:"Harry Styles",src:"",cover:"linear-gradient(135deg,#b6a77c,#5c6178 55%,#202433)"},
+  {id:"49",title:"November Rain",artist:"Guns N' Roses",album:"Use Your Illusion I",src:"",cover:"linear-gradient(135deg,#9babc0,#5c6178 55%,#202433)"},
+  {id:"50",title:"Somebody to Love",artist:"Queen",album:"A Day at the Races",src:"",cover:"linear-gradient(135deg,#b6a0c8,#5c6178 55%,#202433)"},
+  {id:"51",title:"Knockin' on Heaven's Door",artist:"Guns N' Roses",album:"Use Your Illusion II",src:"",cover:"linear-gradient(135deg,#c59a75,#5c6178 55%,#202433)"},
+  {id:"52",title:"Total Eclipse of the Heart",artist:"Bonnie Tyler",album:"Faster Than the Speed of Night",src:"",cover:"linear-gradient(135deg,#a3b7c5,#5c6178 55%,#202433)"},
+  {id:"53",title:"What I've Done",artist:"Linkin Park",album:"Minutes to Midnight",src:"",cover:"linear-gradient(135deg,#d0a0a5,#5c6178 55%,#202433)"},
+  {id:"54",title:"Let It Be",artist:"The Beatles",album:"Let It Be",src:"",cover:"linear-gradient(135deg,#b6a77c,#5c6178 55%,#202433)"},
+  {id:"55",title:"We Will Rock You",artist:"Queen",album:"News of the World",src:"",cover:"linear-gradient(135deg,#9babc0,#5c6178 55%,#202433)"},
+  {id:"56",title:"Iris",artist:"Goo Goo Dolls",album:"Dizzy Up the Girl",src:"",cover:"linear-gradient(135deg,#b6a0c8,#5c6178 55%,#202433)"},
 ];
 
 // Curated by sound and style; some artists naturally cross genre boundaries.
 const sections = [
-  { title: "Rock & Alternative", note: "Guitar anthems, classic rock and alternative", ids: ["2","3","5","6","12","16","19","21","22"] },
-  { title: "Pop & Pop-Rock", note: "Big hooks, heartfelt choruses and pop favourites", ids: ["1","4","7","8","10","11","17","25"] },
+  { title: "Rock & Alternative", note: "Guitar anthems, classic rock and alternative", ids: ["2","3","5","6","12","16","19","21","22","26","27","28","30","31","32","33","43","45","49","50","51","53","54","55","56"] },
+  { title: "Pop & Pop-Rock", note: "Big hooks, heartfelt choruses and pop favourites", ids: ["1","4","7","8","10","11","17","25","29","34","35","36","37","39","40","41","42","44","46","47","48","52"] },
   { title: "Folk & Singer-Songwriter", note: "Stories, words and songs that stay with you", ids: ["13","14","15"] },
   { title: "Electronic & Dance", note: "Melody-driven festival energy", ids: ["23","24"] },
-  { title: "Indie Pop", note: "A little nostalgia with a modern edge", ids: ["20"] },
+  { title: "Indie Pop", note: "A little nostalgia with a modern edge", ids: ["20",38] },
   { title: "Timeless Classics", note: "Evergreen voices and old-school romance", ids: ["9","18"] },
-];
+]
 
 const formatTime = (seconds: number) => Number.isFinite(seconds) ? Math.floor(seconds/60)+":"+String(Math.floor(seconds%60)).padStart(2,"0") : "0:00";
 
