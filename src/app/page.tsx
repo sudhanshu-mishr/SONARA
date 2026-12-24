@@ -63,15 +63,31 @@ const tracks: Track[] = [
   {id:"54",title:"Let It Be",artist:"The Beatles",album:"Let It Be",src:"",cover:"linear-gradient(135deg,#b6a77c,#5c6178 55%,#202433)"},
   {id:"55",title:"We Will Rock You",artist:"Queen",album:"News of the World",src:"",cover:"linear-gradient(135deg,#9babc0,#5c6178 55%,#202433)"},
   {id:"56",title:"Iris",artist:"Goo Goo Dolls",album:"Dizzy Up the Girl",src:"",cover:"linear-gradient(135deg,#b6a0c8,#5c6178 55%,#202433)"},
+  {id:"57",title:"Phir Kabhi",artist:"Arijit Singh",album:"M.S. Dhoni: The Untold Story",src:"",cover:"linear-gradient(135deg,#9babc0,#5c6178 55%,#202433)"},
+  {id:"58",title:"Dooron Dooron",artist:"Paresh Pahuja",album:"Dooron Dooron",src:"",cover:"linear-gradient(135deg,#b6a0c8,#5c6178 55%,#202433)"},
+  {id:"59",title:"Tum Tak",artist:"Javed Ali, Kirti Sagathia & Pooja AV",album:"Raanjhanaa",src:"",cover:"linear-gradient(135deg,#c59a75,#5c6178 55%,#202433)"},
+  {id:"60",title:"Abhi Kuch Dino Se",artist:"Mohit Chauhan",album:"Dil Toh Baccha Hai Ji",src:"",cover:"linear-gradient(135deg,#a3b7c5,#5c6178 55%,#202433)"},
+  {id:"61",title:"Bulleya",artist:"Papon",album:"Sultan",src:"",cover:"linear-gradient(135deg,#d0a0a5,#5c6178 55%,#202433)"},
+  {id:"62",title:"Tum Se Hi",artist:"Mohit Chauhan",album:"Jab We Met",src:"",cover:"linear-gradient(135deg,#b6a77c,#5c6178 55%,#202433)"},
+  {id:"63",title:"Maahi Ve",artist:"A.R. Rahman",album:"Highway",src:"",cover:"linear-gradient(135deg,#9babc0,#5c6178 55%,#202433)"},
+  {id:"64",title:"Meri Kahani",artist:"Atif Aslam",album:"Meri Kahani",src:"",cover:"linear-gradient(135deg,#b6a0c8,#5c6178 55%,#202433)"},
+  {id:"65",title:"Pehli Mohabbat",artist:"Darshan Raval",album:"India's Raw Star",src:"",cover:"linear-gradient(135deg,#c59a75,#5c6178 55%,#202433)"},
+  {id:"66",title:"BYE",artist:"Aditya Bhardwaj",album:"Single",src:"",cover:"linear-gradient(135deg,#a3b7c5,#5c6178 55%,#202433)"},
+  {id:"67",title:"Choo Lo",artist:"The Local Train",album:"Aalas Ka Pedh",src:"",cover:"linear-gradient(135deg,#d0a0a5,#5c6178 55%,#202433)"},
+  {id:"68",title:"Voh Dekhnay Mein",artist:"Ali Zafar",album:"London, Paris, New York",src:"",cover:"linear-gradient(135deg,#b6a77c,#5c6178 55%,#202433)"},
+  {id:"69",title:"Mitwa",artist:"Shafqat Amanat Ali, Shankar Mahadevan & Caralisa Monteiro",album:"Kabhi Alvida Naa Kehna",src:"",cover:"linear-gradient(135deg,#9babc0,#5c6178 55%,#202433)"},
+  {id:"70",title:"Jab Tak",artist:"Armaan Malik",album:"M.S. Dhoni: The Untold Story",src:"",cover:"linear-gradient(135deg,#b6a0c8,#5c6178 55%,#202433)"},
+  {id:"71",title:"Jeena Jeena",artist:"Atif Aslam",album:"Badlapur",src:"",cover:"linear-gradient(135deg,#c59a75,#5c6178 55%,#202433)"},
 ];
 
 // Curated by sound and style; some artists naturally cross genre boundaries.
 const sections = [
   { title: "Rock & Alternative", note: "Guitar anthems, classic rock and alternative", ids: ["2","3","5","6","12","16","19","21","22","26","27","28","30","31","32","33","43","45","49","50","51","53","54","55","56"] },
-  { title: "Pop & Pop-Rock", note: "Big hooks, heartfelt choruses and pop favourites", ids: ["1","4","7","8","10","11","17","25","29","34","35","36","37","39","40","41","42","44","46","47","48","52"] },
+  { title: "Pop & Pop-Rock", note: "Big hooks, heartfelt choruses and pop favourites", ids: ["1","4","7","8","10","11","17","25","29","34","35","36","39","40","41","42","44","46","47","48","52"] },
   { title: "Folk & Singer-Songwriter", note: "Stories, words and songs that stay with you", ids: ["13","14","15"] },
   { title: "Electronic & Dance", note: "Melody-driven festival energy", ids: ["23","24"] },
   { title: "Indie Pop", note: "A little nostalgia with a modern edge", ids: ["20","38"] },
+  { title: "Hindi Songs", note: "Bollywood favourites, indie Hindi gems and songs close to home", ids: ["37","57","58","59","60","61","62","63","64","65","66","67","68","69","70","71"] },
   { title: "Timeless Classics", note: "Evergreen voices and old-school romance", ids: ["9","18"] },
 ]
 
@@ -132,6 +148,14 @@ const youtubeVideoIds: Record<string,string> = {
   "54":"QDYfEBY9NM4",      // The Beatles - Let It Be
   "55":"-tJYN-eG1zk",       // Queen - We Will Rock You
   "56":"NdYWuo9OFAw",      // Goo Goo Dolls - Iris
+  "59":"_vFaCY9XaIQ",      // Tum Tak - Raanjhanaa
+  "60":"DEatLVqGuTo",       // Abhi Kuch Dino Se - official audio
+  "61":"a9Hxkc9YxGE",       // Bulleya - Sultan
+  "62":"mt9xg0mmt28",        // Tum Se Hi - Jab We Met
+  "63":"s8aAlUynpEY",        // Maahi Ve - Highway
+  "66":"DbiRVNeZPnw",        // BYE - Aditya Bhardwaj
+  "69":"ru_5PA8cwkE",        // Mitwa - Kabhi Alvida Naa Kehna
+  "71":"AsLPGPs5iQk",        // Jeena Jeena - Badlapur
 };
 
 
