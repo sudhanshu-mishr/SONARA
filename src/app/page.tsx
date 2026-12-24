@@ -249,6 +249,7 @@ export default function Home() {
   const [volume,setVolume] = useState(72);
   const [youtubeOpen,setYoutubeOpen] = useState(false);
   const [ytReady,setYtReady] = useState(false);
+  const [youtubeError,setYoutubeError] = useState<number|null>(null);
   const playerRef = useRef<any>(null);
   const playerMountRef = useRef<HTMLDivElement>(null);
   const repeatRef = useRef(repeat);
@@ -278,7 +279,7 @@ export default function Home() {
               else nextRef.current();
             }
           },
-          onError:()=>setPlaying(false)
+          onError:(event:any)=>{setPlaying(false);setYoutubeError(typeof event?.data==="number"?event.data:-1);setProgress(0);setDuration(0);}
         }
       });
     };
@@ -297,6 +298,7 @@ export default function Home() {
   useEffect(()=>{
     const player=playerRef.current;
     if(!ytReady||!player)return;
+    setYoutubeError(null);
     if(youtubeId){player.loadVideoById(youtubeId);setPlaying(true);setProgress(0);}
     else {player.stopVideo();setPlaying(false);setProgress(0);setDuration(0);}
   },[current,ytReady,youtubeId]);
@@ -317,7 +319,7 @@ export default function Home() {
   useEffect(()=>{if(!ytReady||!playerRef.current)return;if(playing)playerRef.current.playVideo();else playerRef.current.pauseVideo();},[playing,ytReady]);
   useEffect(()=>{if(ytReady&&playerRef.current)playerRef.current.setVolume(volume);},[volume,ytReady]);
 
-  const selectTrack=(id:string)=>{const i=tracks.findIndex(t=>t.id===id);if(i>=0){setCurrent(i);setProgress(0);setPlaying(Boolean(youtubeVideoIds[id]));setYoutubeOpen(true);}};
+  const selectTrack=(id:string)=>{const i=tracks.findIndex(t=>t.id===id);if(i>=0){setCurrent(i);setYoutubeError(null);setProgress(0);setPlaying(Boolean(youtubeVideoIds[id]));setYoutubeOpen(true);}};
   const next=()=>{const i=shuffle?Math.floor(Math.random()*tracks.length):(current+1)%tracks.length;selectTrack(tracks[i].id);};
   nextRef.current=next;
   const previous=()=>{const player=playerRef.current;try{if(player&&player.getCurrentTime()>3){player.seekTo(0,true);player.playVideo();return;}}catch{}selectTrack(tracks[(current-1+tracks.length)%tracks.length].id);};
@@ -406,7 +408,7 @@ export default function Home() {
     <footer id="about" className="mx-auto max-w-[1680px] border-t border-white/10 px-5 py-8 text-center md:px-8"><p className="font-mono text-[9px] uppercase tracking-[.25em] text-zinc-600">SONARA · Sudhanshu's personal soundtrack · Made for the love of music</p></footer>
     <div className={youtubeOpen?"fixed bottom-[92px] right-4 z-50 w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-xl border border-white/15 bg-[#111] p-3 shadow-2xl transition-opacity":"pointer-events-none fixed bottom-[92px] right-4 z-50 w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-xl border border-white/15 bg-[#111] p-3 opacity-0 shadow-2xl"}>
       <div className="mb-2 flex items-center justify-between"><div><p className="text-xs font-bold">{track.title}</p><p className="text-[10px] text-zinc-500">{track.artist}</p></div><button onClick={()=>setYoutubeOpen(false)} className="text-xs text-zinc-400">HIDE ×</button></div>
-      <div className="aspect-video w-full overflow-hidden rounded-lg bg-black"><div ref={playerMountRef} className="h-full w-full"/></div>
+      <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black"><div ref={playerMountRef} className={youtubeError!==null?"pointer-events-none h-full w-full opacity-0":"h-full w-full"}/>{youtubeError!==null&&<div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#171717] px-5 text-center"><p className="text-sm font-semibold text-white">This video is unavailable</p><p className="max-w-[270px] text-[11px] leading-relaxed text-zinc-400">{youtubeError===100?"The YouTube upload was removed, made private, or is no longer available.":youtubeError===101||youtubeError===150?"The video owner has disabled playback on external websites.":youtubeError===153?"YouTube could not verify the embedding page.":youtubeError===2?"The saved YouTube video ID is invalid.":youtubeError===5?"YouTube's embedded player could not play this video.":"YouTube couldn't play this upload right now."} This is a video-specific issue, not a SONARA account problem.</p><button onClick={next} className="mt-1 rounded-full bg-white px-4 py-2 text-xs font-bold text-black hover:bg-zinc-200">Play next song</button></div>}</div>
       {!youtubeId&&<p className="mt-2 text-xs text-zinc-400">An embedded video hasn't been matched to this song yet.</p>}
     </div>
     <motion.div initial={{y:100,opacity:0}} animate={{y:0,opacity:1}} className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/15 bg-black px-3 py-3 shadow-[0_-12px_45px_rgba(0,0,0,.55)] md:px-6">
