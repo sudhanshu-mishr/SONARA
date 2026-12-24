@@ -156,6 +156,10 @@ const youtubeVideoIds: Record<string,string> = {
   "66":"DbiRVNeZPnw",        // BYE - Aditya Bhardwaj
   "69":"ru_5PA8cwkE",        // Mitwa - Kabhi Alvida Naa Kehna
   "71":"AsLPGPs5iQk",        // Jeena Jeena - Badlapur
+  "58":"y_GVDbfaiwQ",        // Dooron Dooron - Paresh Pahuja
+  "67":"sFMRqxCexDk",        // Choo Lo - The Local Train
+  "68":"M7_iWpkueNw",        // Voh Dekhnay Mein - Ali Zafar
+  "70":"K-Ts-NFR62o",        // Jab Tak - M.S. Dhoni
 };
 
 
