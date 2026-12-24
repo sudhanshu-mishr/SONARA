@@ -249,13 +249,14 @@ export default function Home() {
   const toggleLike=(id:string)=>setLiked(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
 
   const genreCards = [
-    { title: "The Main Mix", subtitle: "All 56 favourites, in one place", count: tracks.length, icon: "✦", tone: "from-sky-500 via-blue-700 to-indigo-950", target: "all" },
+    { title: "The Main Mix", subtitle: "All 71 favourites, in one place", count: tracks.length, icon: "✦", tone: "from-sky-500 via-blue-700 to-indigo-950", target: "all" },
     { title: "Rock & Alternative", subtitle: "Guitars, anthems and loud feelings", count: sections[0].ids.length, icon: "⚡", tone: "from-orange-500 via-rose-700 to-zinc-950", target: sections[0].title },
     { title: "Pop & Pop-Rock", subtitle: "Big hooks and unforgettable choruses", count: sections[1].ids.length, icon: "✺", tone: "from-fuchsia-500 via-purple-700 to-indigo-950", target: sections[1].title },
     { title: "Folk & Singer-Songwriter", subtitle: "Stories that stay with you", count: sections[2].ids.length, icon: "☼", tone: "from-amber-300 via-orange-700 to-stone-950", target: sections[2].title },
     { title: "Electronic & Dance", subtitle: "Melody, movement and energy", count: sections[3].ids.length, icon: "◈", tone: "from-cyan-400 via-blue-700 to-violet-950", target: sections[3].title },
     { title: "Indie Pop", subtitle: "A little nostalgia, a modern edge", count: sections[4].ids.length, icon: "☾", tone: "from-emerald-400 via-teal-700 to-slate-950", target: sections[4].title },
     { title: "Timeless Classics", subtitle: "Evergreen voices and old-school romance", count: sections[5].ids.length, icon: "♬", tone: "from-yellow-300 via-amber-700 to-stone-950", target: sections[5].title },
+    { title: "Hindi Songs", subtitle: "Bollywood favourites and Hindi indie gems", count: sections[6].ids.length, icon: "♫", tone: "from-amber-400 via-rose-700 to-red-950", target: sections[6].title },
   ];
   const jumpToGenre = (target: string) => {
     const el = document.getElementById(target === "all" ? "songs" : "genre-" + target);
