@@ -76,40 +76,62 @@ const sections = [
 ]
 
 const youtubeVideoIds: Record<string,string> = {
-  "1":"OpQFFLBMEPI",
-  "2":"1w7OgIMMRc4",
-  "3":"Rbm6GXllBiw",
-  "5":"A_MjCqQoLLA",
-  "10":"4fndeDfaWCg",
-  "11":"6M6samPEMpM",
-  "14":"MGxjIBEZvx0",
-  "16":"o1tj2zJ2Wvg",
-  "17":"ko70cExuzZM",
-  "25":"pAyKJAtDNCw",
-  "27":"OMOGaugKpzs",
-  "28":"LYU-8IFcDPw",
-  "30":"hTWKbfoikeg",
-  "31":"2ZBtPf7FOoM",
-  "32":"v2AC41dglnM",
-  "33":"f4Mc-NYPHaQ",
-  "34":"djV11Xbc914",
-  "36":"Zi_XLOBDo_Yk",
-  "39":"QNJL6nfu__Q",
-  "40":"syFZfO_wfMQ",
-  "41":"H5v3kku4y6Q",
-  "42":"hLQl3WQQoQ0",
-  "43":"dvgZkm1xWPE",
-  "44":"wp43OdtAAkM",
-  "45":"mWRsgZuwf_8",
-  "46":"2Vv-BfVoq4g",
-  "47":"SlPhMPnQ58k",
-  "48":"qN4ooNx77u0",
-  "49":"8SbUC-UaAxE",
-  "50":"kijpcUv-b8M",
-  "52":"lcOxhH8N3Bo",
-  "53":"8sgycukafqQ",
-  "54":"QDYfEBY9NM4",
-  "56":"NdYWuo9OFAw",
+  "1":"OpQFFLBMEPI",       // P!nk - Just Give Me a Reason
+  "2":"1w7OgIMMRc4",       // Guns N' Roses - Sweet Child O' Mine
+  "3":"Rbm6GXllBiw",       // Guns N' Roses - Paradise City
+  "4":"oozQ4yV__Vw",       // Phillip Phillips - Gone, Gone, Gone
+  "5":"A_MjCqQoLLA",       // The Beatles - Hey Jude
+  "6":"KQetemT1sWc",       // The Beatles - Here Comes the Sun
+  "7":"ClU3fctbGls",       // P!nk - What About Us
+  "8":"yTCDVfMz15M",       // P!nk - Try
+  "9":"4cPX42gjzmM",       // Frank Sinatra - My Way (official live performance)
+  "10":"4fndeDfaWCg",      // Backstreet Boys - I Want It That Way
+  "11":"6M6samPEMpM",      // Backstreet Boys - Everybody
+  "12":"NrgmdOz227I",      // The Beatles - Yesterday (Remastered)
+  "13":"MMFj8uDubsE",      // Bob Dylan - Blowin' in the Wind
+  "14":"MGxjIBEZvx0",      // Bob Dylan - Subterranean Homesick Blues
+  "15":"IwOfCgkyEj0",      // Bob Dylan - Like a Rolling Stone
+  "16":"o1tj2zJ2Wvg",      // Guns N' Roses - Welcome to the Jungle
+  "17":"ko70cExuzZM",      // Taylor Swift - The Fate of Ophelia
+  "18":"vGJTaP6anOU",      // Elvis Presley - Can't Help Falling in Love
+  "19":"Oextk-If8HQ",      // Keane - Somewhere Only We Know
+  "20":"Kf5pXDhx5Vc",      // Djo - End of Beginning
+  "21":"XFkzRNyygfk",      // Radiohead - Creep
+  "22":"u5CVsCnxyXg",      // Radiohead - No Surprises
+  "23":"UtF6Jej8yb4",      // Avicii - The Nights
+  "24":"cHHLHGNpCSA",      // Avicii - Waiting for Love
+  "25":"pAyKJAtDNCw",      // Michael Jackson - You Are Not Alone
+  "26":"azdwsXLmrHE",      // Queen - Radio Ga Ga
+  "27":"OMOGaugKpzs",      // The Police - Every Breath You Take
+  "28":"LYU-8IFcDPw",      // Linkin Park - Faint
+  "29":"oNjQXmoxiQ8",      // Alphaville - Forever Young
+  "30":"hTWKbfoikeg",       // Nirvana - Smells Like Teen Spirit
+  "31":"2ZBtPf7FOoM",      // Queen - Killer Queen
+  "32":"v2AC41dglnM",      // AC/DC - Thunderstruck
+  "33":"f4Mc-NYPHaQ",      // Queen - I Want to Break Free
+  "34":"djV11Xbc914",      // a-ha - Take On Me
+  "35":"LHCob76kigA",      // Lukas Graham - 7 Years
+  "36":"Zi_XLOBDo_Yk",      // Michael Jackson - Billie Jean
+  "37":"y0G8nzBKMmE",      // A.R. Rahman & Mohit Chauhan - Nadaan Parindey
+  "38":"nLnp0tpZ0ok",      // PUBLIC - Make You Mine
+  "39":"QNJL6nfu__Q",      // Michael Jackson - They Don't Care About Us
+  "40":"syFZfO_wfMQ",      // One Direction - Night Changes
+  "41":"H5v3kku4y6Q",      // Harry Styles - As It Was
+  "42":"hLQl3WQQoQ0",      // Adele - Someone Like You
+  "43":"dvgZkm1xWPE",      // Coldplay - Viva La Vida
+  "44":"wp43OdtAAkM",      // Kate Bush - Running Up That Hill
+  "45":"mWRsgZuwf_8",      // Imagine Dragons - Demons
+  "46":"2Vv-BfVoq4g",      // Ed Sheeran - Perfect
+  "47":"SlPhMPnQ58k",      // Maroon 5 - Memories
+  "48":"qN4ooNx77u0",      // Harry Styles - Sign of the Times
+  "49":"8SbUC-UaAxE",      // Guns N' Roses - November Rain
+  "50":"kijpcUv-b8M",      // Queen - Somebody to Love
+  "51":"f8OHybVhQwc",      // Guns N' Roses - Knockin' on Heaven's Door
+  "52":"lcOxhH8N3Bo",      // Bonnie Tyler - Total Eclipse of the Heart
+  "53":"8sgycukafqQ",      // Linkin Park - What I've Done
+  "54":"QDYfEBY9NM4",      // The Beatles - Let It Be
+  "55":"-tJYN-eG1zk",       // Queen - We Will Rock You
+  "56":"NdYWuo9OFAw",      // Goo Goo Dolls - Iris
 };
 
 
