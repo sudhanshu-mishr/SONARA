@@ -231,7 +231,7 @@ export default function Home() {
         <span className="min-w-0 w-36 sm:w-52"><span className="block truncate text-xs font-extrabold">{track.title}</span><span className="mt-1 block truncate text-[10px] text-zinc-500">{track.artist}</span></span>
         <button aria-label="Like current song" onClick={()=>toggleLike(track.id)} className={liked.includes(track.id)?"text-pink-400":"text-zinc-500 hover:text-white"}><Heart size={19} fill={liked.includes(track.id)?"currentColor":"none"}/></button>
         <div className="flex flex-1 items-center justify-center gap-4"><button aria-label="Previous" onClick={previous} className="text-zinc-300 hover:text-white"><SkipBack size={19} fill="currentColor"/></button><button aria-label="Open YouTube player" onClick={()=>setYoutubeOpen(v=>!v)} className="grid h-11 w-11 place-items-center rounded-full bg-white text-black transition hover:scale-105"><Play size={17} fill="currentColor"/></button><button aria-label="Next" onClick={next} className="text-zinc-300 hover:text-white"><SkipForward size={19} fill="currentColor"/></button></div>
-        <button aria-label="Open YouTube player" onClick={()=>{if(youtubeId){setYoutubeOpen(v=>!v);}else{window.open(youtubeSearch,"_blank","noopener,noreferrer");}}} className="text-zinc-400 hover:text-white"><Youtube size={21}/></button>
+        <button aria-label="Open YouTube player" onClick={()=>setYoutubeOpen(v=>!v)} className="text-zinc-400 hover:text-white"><Youtube size={21}/></button>
 
       </div>
     </motion.div>
