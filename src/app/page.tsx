@@ -104,65 +104,86 @@ export default function Home() {
   const previous=()=>{if(audioRef.current&&audioRef.current.currentTime>3){audioRef.current.currentTime=0;return;}selectTrack(tracks[(current-1+tracks.length)%tracks.length].id);};
   const toggleLike=(id:string)=>setLiked(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
 
-  return <main className="min-h-screen overflow-hidden pb-32">
+  const genreCards = [
+    { title: "The Main Mix", subtitle: "All 56 favourites, in one place", count: tracks.length, icon: "✦", tone: "from-sky-500 via-blue-700 to-indigo-950", target: "all" },
+    { title: "Rock & Alternative", subtitle: "Guitars, anthems and loud feelings", count: sections[0].ids.length, icon: "⚡", tone: "from-orange-500 via-rose-700 to-zinc-950", target: sections[0].title },
+    { title: "Pop & Pop-Rock", subtitle: "Big hooks and unforgettable choruses", count: sections[1].ids.length, icon: "✺", tone: "from-fuchsia-500 via-purple-700 to-indigo-950", target: sections[1].title },
+    { title: "Folk & Singer-Songwriter", subtitle: "Stories that stay with you", count: sections[2].ids.length, icon: "☼", tone: "from-amber-300 via-orange-700 to-stone-950", target: sections[2].title },
+    { title: "Electronic & Dance", subtitle: "Melody, movement and energy", count: sections[3].ids.length, icon: "◈", tone: "from-cyan-400 via-blue-700 to-violet-950", target: sections[3].title },
+    { title: "Indie Pop", subtitle: "A little nostalgia, a modern edge", count: sections[4].ids.length, icon: "☾", tone: "from-emerald-400 via-teal-700 to-slate-950", target: sections[4].title },
+    { title: "Timeless Classics", subtitle: "Evergreen voices and old-school romance", count: sections[5].ids.length, icon: "♬", tone: "from-yellow-300 via-amber-700 to-stone-950", target: sections[5].title },
+  ];
+  const jumpToGenre = (target: string) => {
+    const el = document.getElementById(target === "all" ? "songs" : "genre-" + target);
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  return <main className="min-h-screen overflow-hidden bg-black pb-32 text-white">
     <audio ref={audioRef} onTimeUpdate={e=>setProgress(e.currentTarget.currentTime)} onLoadedMetadata={e=>setDuration(e.currentTarget.duration)} onEnded={()=>repeat?(audioRef.current&&(audioRef.current.currentTime=0,audioRef.current.play())):next()}/>
-    <header className="relative z-20 mx-auto flex max-w-[1440px] items-center justify-between px-6 py-7 md:px-12">
-      <div className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-full bg-[#d7ff64] text-black"><AudioLines size={18}/></span><span className="text-sm font-extrabold tracking-[.25em]">SONARA</span></div>
-      <div className="font-mono text-[9px] uppercase tracking-[.25em] text-zinc-600">A personal collection · Est. 2026</div>
+    <header className="sticky top-0 z-30 border-b border-white/10 bg-black/95 backdrop-blur-xl">
+      <div className="mx-auto flex h-[68px] max-w-[1680px] items-center justify-between gap-5 px-5 md:px-8">
+        <a href="#" className="flex shrink-0 items-center gap-2.5 text-[25px] font-black tracking-[-.09em]"><span className="grid h-8 w-8 place-items-center rounded-md bg-white text-black"><AudioLines size={19}/></span>SONARA</a>
+        <nav className="hidden items-center gap-7 text-[11px] font-bold text-zinc-300 lg:flex">
+          <a href="#mixes" className="transition hover:text-white">Discover</a><a href="#songs" className="transition hover:text-white">All Songs</a><a href="#genre-Rock & Alternative" className="transition hover:text-white">Rock</a><a href="#genre-Pop & Pop-Rock" className="transition hover:text-white">Pop</a><a href="#about" className="transition hover:text-white">About</a>
+        </nav>
+        <div className="flex items-center gap-2"><span className="hidden rounded-full border border-white/15 px-3 py-2 font-mono text-[9px] uppercase tracking-widest text-zinc-400 sm:inline-flex">Personal radio</span><a href="#songs" className="rounded-md bg-white px-4 py-2.5 text-[10px] font-extrabold uppercase tracking-wide text-black transition hover:bg-[#d7ff64]">Explore songs</a></div>
+      </div>
     </header>
 
-    <section className="relative mx-auto max-w-[1440px] px-6 pt-10 text-center md:px-12 md:pt-16">
-      <motion.p initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} className="mb-5 font-mono text-[10px] uppercase tracking-[.38em] text-[#d7ff64]">A little piece of me</motion.p>
-      <motion.h1 initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.8}} className="text-[clamp(3.2rem,9vw,8rem)] font-semibold leading-[.9] tracking-[-.075em]">Sudhanshu's <span className="font-serif italic font-medium text-[#d7ff64]">favourites.</span></motion.h1>
-      <p className="mx-auto mt-6 max-w-lg text-sm leading-7 text-zinc-500">25 songs. A thousand memories. This is the music I keep coming back to.</p>
+    <section className="mx-auto max-w-[1680px] px-5 pb-7 pt-10 md:px-8 md:pt-14">
+      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div><p className="mb-3 font-mono text-[10px] uppercase tracking-[.3em] text-[#d7ff64]">A personal soundtrack · Curated by Sudhanshu</p><h1 className="font-serif text-[clamp(2.8rem,6vw,5.8rem)] leading-[.98] tracking-[-.055em]">Human-picked.<br/><span className="italic text-zinc-400">Personally loved.</span></h1><p className="mt-4 text-sm text-zinc-400">No algorithms. No noise. Just the songs I keep coming back to.</p></div>
+        <div className="flex items-center gap-5 pb-1"><div><p className="font-mono text-3xl font-bold">{tracks.length}</p><p className="mt-1 text-[9px] uppercase tracking-[.2em] text-zinc-500">Favourite songs</p></div><div className="h-10 w-px bg-white/15"/><div><p className="font-mono text-3xl font-bold">{sections.length}</p><p className="mt-1 text-[9px] uppercase tracking-[.2em] text-zinc-500">Genres</p></div></div>
+      </div>
     </section>
 
-    <ScrollMorphHero tracks={tracks} onSelect={selectTrack} currentId={track.id}/>
+    <section id="mixes" className="mx-auto max-w-[1680px] px-5 pb-12 md:px-8">
+      <div className="mb-4 flex items-end justify-between"><div><p className="mb-1 font-mono text-[9px] uppercase tracking-[.24em] text-zinc-500">Tune into a mood</p><h2 className="text-xl font-extrabold tracking-tight md:text-2xl">Your channels</h2></div><span className="font-mono text-[9px] uppercase tracking-widest text-zinc-600">Swipe to explore →</span></div>
+      <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:thin]">
+        {genreCards.map((card,index)=><button key={card.title} onClick={()=>jumpToGenre(card.target)} className="group relative h-[290px] min-w-[245px] max-w-[340px] flex-1 snap-start overflow-hidden rounded-lg border border-white/10 text-left sm:h-[340px] sm:min-w-[290px]">
+          <div className={`absolute inset-0 bg-gradient-to-br ${card.tone} transition duration-500 group-hover:scale-105`}/>
+          <div className="absolute inset-0 opacity-30" style={{backgroundImage:"radial-gradient(circle at 20% 25%,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 75% 60%,rgba(255,255,255,.6) 0 1px,transparent 2px)",backgroundSize:"42px 42px,67px 67px"}}/>
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-black/5"/>
+          <div className="absolute left-4 top-4 rounded-full bg-black/65 px-3 py-1.5 font-mono text-[9px] font-bold tracking-wider text-white"><span className="mr-1.5 text-red-500">●</span>{String(card.count).padStart(2,"0")} TRACKS</div>
+          <div className="absolute inset-x-0 top-8 flex h-[58%] items-center justify-center"><span className="select-none text-[112px] font-black leading-none text-white/85 drop-shadow-[0_12px_28px_rgba(0,0,0,.35)] transition duration-500 group-hover:scale-110 group-hover:-rotate-6">{card.icon}</span></div>
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4"><div><p className="text-xl font-extrabold tracking-tight">{card.title}</p><p className="mt-1 max-w-[230px] text-[10px] text-white/70">{card.subtitle}</p></div><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-black transition group-hover:scale-110"><Play size={15} fill="currentColor"/></span></div>
+        </button>)}
+      </div>
+    </section>
 
-    <section id="songs" className="relative mx-auto max-w-[1160px] px-6 pb-20 pt-6 md:px-12">
-      <div className="mb-8 flex items-end justify-between border-b border-white/10 pb-5"><div><p className="mb-2 font-mono text-[9px] uppercase tracking-[.3em] text-[#d7ff64]">The playlist</p><h2 className="text-3xl font-semibold tracking-[-.05em] md:text-4xl">Songs I love<span className="text-[#d7ff64]">.</span></h2></div><span className="font-mono text-[10px] text-zinc-600">{tracks.length.toString().padStart(2,"0")} TRACKS</span></div>
+    <section className="mx-auto max-w-[1680px] px-5 pb-12 md:px-8">
+      <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#111018] px-6 py-8 md:px-10 md:py-10">
+        <div className="absolute inset-0 opacity-50" style={{backgroundImage:"radial-gradient(ellipse at 78% 50%,rgba(130,93,210,.35),transparent 42%),linear-gradient(120deg,transparent 45%,rgba(255,255,255,.035))"}}/>
+        <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center"><div><p className="font-mono text-[9px] uppercase tracking-[.28em] text-[#d7ff64]">The collection</p><h2 className="mt-2 font-serif text-3xl italic md:text-4xl">One playlist. Many worlds.</h2><p className="mt-2 max-w-xl text-xs leading-6 text-zinc-400">From loud guitar riffs to quiet classics, this is a living collection of music that means something to me.</p></div><button onClick={()=>jumpToGenre("all")} className="w-fit rounded-md border border-white/25 px-5 py-3 text-[10px] font-bold uppercase tracking-widest transition hover:border-[#d7ff64] hover:text-[#d7ff64]">Browse all {tracks.length} songs ↗</button></div>
+      </div>
+    </section>
+
+    <section id="songs" className="mx-auto max-w-[1440px] scroll-mt-24 px-5 pb-20 pt-3 md:px-8">
+      <div className="mb-8 flex items-end justify-between border-b border-white/15 pb-5"><div><p className="mb-2 font-mono text-[9px] uppercase tracking-[.3em] text-[#d7ff64]">The complete collection</p><h2 className="text-3xl font-extrabold tracking-[-.05em] md:text-4xl">All the favourites<span className="text-[#d7ff64]">.</span></h2></div><span className="font-mono text-[10px] text-zinc-500">{tracks.length.toString().padStart(2,"0")} TRACKS</span></div>
       <div className="space-y-12">
-        {sections.map((section)=><div key={section.title}>
-          <div className="mb-4 flex items-end justify-between gap-4">
-            <div>
-              <h3 className="text-xl font-semibold tracking-[-.04em] md:text-2xl">{section.title}<span className="text-[#d7ff64]">.</span></h3>
-              <p className="mt-1 text-[11px] text-zinc-600">{section.note}</p>
-            </div>
-            <span className="shrink-0 font-mono text-[9px] tracking-[.18em] text-zinc-700">{section.ids.length.toString().padStart(2,"0")} TRACKS</span>
-          </div>
-          <div className="grid gap-2 md:grid-cols-2">
-            {section.ids.map((id)=>{
-              const t=tracks.find(item=>item.id===id)!;
-              const i=tracks.findIndex(item=>item.id===id);
-              return <motion.button layout key={t.id} onClick={()=>selectTrack(t.id)} className={track.id===t.id?"group flex min-w-0 items-center gap-4 rounded-xl border border-[#d7ff64]/25 bg-[#d7ff64]/[.055] p-3 text-left":"group flex min-w-0 items-center gap-4 rounded-xl border border-transparent p-3 text-left transition-colors hover:border-white/10 hover:bg-white/[.025]"}>
-                <span className="w-5 shrink-0 text-center font-mono text-[10px] text-zinc-600">{String(i+1).padStart(2,"0")}</span>
-                <span className="h-12 w-12 shrink-0 overflow-hidden rounded-lg shadow-lg" style={{background:t.cover}}><span className="grid h-full w-full place-items-center bg-black/10 text-white/80"><AudioLines size={17}/></span></span>
-                <span className="min-w-0 flex-1"><span className="block truncate text-xs font-bold text-zinc-100">{t.title}</span><span className="mt-1 block truncate text-[10px] text-zinc-500">{t.artist}</span></span>
-                <span onClick={e=>{e.stopPropagation();toggleLike(t.id);}} className={liked.includes(t.id)?"px-2 text-[#d7ff64]":"px-2 text-zinc-700 transition-colors hover:text-white"}><Heart size={15} fill={liked.includes(t.id)?"currentColor":"none"}/></span>
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/[.05] text-zinc-300 transition-colors group-hover:bg-[#d7ff64] group-hover:text-black">{track.id===t.id&&playing?<Pause size={13}/>:<Play size={13} fill="currentColor"/>}</span>
-              </motion.button>;
-            })}
+        {sections.map(section=><div key={section.title} id={"genre-"+section.title} className="scroll-mt-24">
+          <div className="mb-4 flex items-end justify-between gap-4"><div><h3 className="text-xl font-extrabold tracking-tight md:text-2xl">{section.title}</h3><p className="mt-1 text-[11px] text-zinc-500">{section.note}</p></div><span className="shrink-0 font-mono text-[9px] tracking-[.18em] text-zinc-600">{section.ids.length.toString().padStart(2,"0")} TRACKS</span></div>
+          <div className="grid gap-1 md:grid-cols-2">
+            {section.ids.map(id=>{const t=tracks.find(item=>item.id===id)!;const i=tracks.findIndex(item=>item.id===id);return <motion.button layout key={t.id} onClick={()=>selectTrack(t.id)} className={track.id===t.id?"group flex min-w-0 items-center gap-4 rounded-md border border-[#d7ff64]/30 bg-[#d7ff64]/[.07] p-3 text-left":"group flex min-w-0 items-center gap-4 rounded-md border border-transparent p-3 text-left transition hover:border-white/10 hover:bg-white/[.035]"}>
+              <span className="w-5 shrink-0 text-center font-mono text-[10px] text-zinc-600">{String(i+1).padStart(2,"0")}</span><span className="h-12 w-12 shrink-0 overflow-hidden rounded-md shadow-lg" style={{background:t.cover}}><span className="grid h-full w-full place-items-center bg-black/10 text-white/85"><AudioLines size={17}/></span></span><span className="min-w-0 flex-1"><span className="block truncate text-xs font-bold text-zinc-100">{t.title}</span><span className="mt-1 block truncate text-[10px] text-zinc-500">{t.artist}</span></span><span onClick={e=>{e.stopPropagation();toggleLike(t.id);}} className={liked.includes(t.id)?"px-2 text-[#d7ff64]":"px-2 text-zinc-700 transition-colors hover:text-white"}><Heart size={15} fill={liked.includes(t.id)?"currentColor":"none"}/></span><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/[.07] text-zinc-300 transition group-hover:bg-white group-hover:text-black">{track.id===t.id&&playing?<Pause size={13}/>:<Play size={13} fill="currentColor"/>}</span>
+            </motion.button>})}
           </div>
         </div>)}
       </div>
-      {likedTracks.length>0&&<p className="mt-7 text-center font-mono text-[9px] uppercase tracking-[.25em] text-zinc-700">{likedTracks.length} saved to your heart</p>}
+      {likedTracks.length>0&&<p className="mt-7 text-center font-mono text-[9px] uppercase tracking-[.25em] text-zinc-600">{likedTracks.length} saved to your heart</p>}
     </section>
 
-    <footer className="mx-auto max-w-[1440px] px-6 pb-8 text-center font-mono text-[9px] uppercase tracking-[.25em] text-zinc-700 md:px-12">SONARA · SUDHANSHU'S PERSONAL SOUNDTRACK</footer>
+    <footer id="about" className="mx-auto max-w-[1680px] border-t border-white/10 px-5 py-8 text-center md:px-8"><p className="font-mono text-[9px] uppercase tracking-[.25em] text-zinc-600">SONARA · Sudhanshu's personal soundtrack · Made for the love of music</p></footer>
 
-    <motion.div initial={{y:100,opacity:0}} animate={{y:0,opacity:1}} className="glass fixed bottom-4 left-4 right-4 z-40 mx-auto flex max-w-[1000px] items-center gap-3 rounded-2xl px-4 py-3 shadow-2xl md:bottom-6 md:px-6">
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl" style={{background:track.cover}}><AudioLines size={18}/></span>
-      <span className="hidden min-w-0 w-44 sm:block"><span className="block truncate text-xs font-bold">{track.title}</span><span className="mt-1 block truncate text-[10px] text-zinc-500">{track.artist}</span></span>
-      <button aria-label="Like current song" onClick={()=>toggleLike(track.id)} className={liked.includes(track.id)?"text-[#d7ff64]":"text-zinc-600 hover:text-white"}><Heart size={15} fill={liked.includes(track.id)?"currentColor":"none"}/></button>
-      <div className="flex flex-1 items-center justify-center gap-4">
-        <button aria-label="Shuffle" onClick={()=>setShuffle(!shuffle)} className={shuffle?"text-[#d7ff64]":"text-zinc-600"}><Shuffle size={15}/></button>
-        <button aria-label="Previous" onClick={previous} className="text-zinc-300 hover:text-white"><SkipBack size={18} fill="currentColor"/></button>
-        <button aria-label={playing?"Pause":"Play"} disabled={!track.src} onClick={()=>setPlaying(!playing)} className="grid h-10 w-10 place-items-center rounded-full bg-[#d7ff64] text-black disabled:cursor-not-allowed disabled:opacity-40">{playing?<Pause size={15} fill="currentColor"/>:<Play size={15} fill="currentColor"/>}</button>
-        <button aria-label="Next" onClick={next} className="text-zinc-300 hover:text-white"><SkipForward size={18} fill="currentColor"/></button>
-        <button aria-label="Repeat" onClick={()=>setRepeat(!repeat)} className={repeat?"text-[#d7ff64]":"text-zinc-600"}><Repeat2 size={15}/></button>
+    <motion.div initial={{y:100,opacity:0}} animate={{y:0,opacity:1}} className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/15 bg-black/95 px-3 py-3 shadow-[0_-12px_45px_rgba(0,0,0,.55)] backdrop-blur-2xl md:px-6">
+      <div className="mx-auto flex max-w-[1680px] items-center gap-3 md:gap-5">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-md" style={{background:track.cover}}><AudioLines size={19}/></span>
+        <span className="hidden min-w-0 w-48 sm:block"><span className="block truncate text-xs font-extrabold">{track.title}</span><span className="mt-1 block truncate text-[10px] text-zinc-500">{track.artist}</span></span>
+        <button aria-label="Like current song" onClick={()=>toggleLike(track.id)} className={liked.includes(track.id)?"text-[#d7ff64]":"text-zinc-500 hover:text-white"}><Heart size={16} fill={liked.includes(track.id)?"currentColor":"none"}/></button>
+        <div className="flex flex-1 items-center justify-center gap-4"><button aria-label="Shuffle" onClick={()=>setShuffle(!shuffle)} className={shuffle?"text-[#d7ff64]":"text-zinc-500"}><Shuffle size={15}/></button><button aria-label="Previous" onClick={previous} className="text-zinc-200 hover:text-white"><SkipBack size={18} fill="currentColor"/></button><button aria-label={playing?"Pause":"Play"} disabled={!track.src} onClick={()=>setPlaying(!playing)} className="grid h-10 w-10 place-items-center rounded-full bg-white text-black disabled:cursor-not-allowed disabled:opacity-40">{playing?<Pause size={15} fill="currentColor"/>:<Play size={15} fill="currentColor"/>}</button><button aria-label="Next" onClick={next} className="text-zinc-200 hover:text-white"><SkipForward size={18} fill="currentColor"/></button><button aria-label="Repeat" onClick={()=>setRepeat(!repeat)} className={repeat?"text-[#d7ff64]":"text-zinc-500"}><Repeat2 size={15}/></button></div>
+        <div className="hidden w-48 items-center gap-2 lg:flex"><span className="font-mono text-[9px] text-zinc-500">{formatTime(progress)}</span><input aria-label="Playback progress" type="range" min="0" max={duration||100} value={Math.min(progress,duration||100)} onChange={e=>{const v=Number(e.target.value);setProgress(v);if(audioRef.current)audioRef.current.currentTime=v;}} className="h-1 min-w-0 flex-1 accent-white"/><span className="font-mono text-[9px] text-zinc-500">{formatTime(duration)}</span></div>
+        <div className="hidden items-center gap-2 md:flex"><Volume2 size={15} className="text-zinc-500"/><input aria-label="Volume" type="range" min="0" max="100" value={volume} onChange={e=>setVolume(Number(e.target.value))} className="w-16 accent-white"/></div>
       </div>
-      <div className="hidden w-44 items-center gap-3 lg:flex"><span className="font-mono text-[9px] text-zinc-500">{formatTime(progress)}</span><input aria-label="Playback progress" type="range" min="0" max={duration||100} value={Math.min(progress,duration||100)} onChange={e=>{const v=Number(e.target.value);setProgress(v);if(audioRef.current)audioRef.current.currentTime=v;}} className="range h-1 min-w-0 flex-1"/><span className="font-mono text-[9px] text-zinc-500">{formatTime(duration)}</span></div>
-      <div className="hidden items-center gap-2 md:flex"><Volume2 size={15} className="text-zinc-500"/><input aria-label="Volume" type="range" min="0" max="100" value={volume} onChange={e=>setVolume(Number(e.target.value))} className="range w-16"/></div>
     </motion.div>
   </main>;
 }
