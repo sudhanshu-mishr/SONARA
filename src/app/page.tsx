@@ -30,7 +30,7 @@ const initialTracks: Track[] = [
   {id:"22",title:"No Surprises",artist:"Radiohead",album:"OK Computer",src:"",art:"star",cover:"linear-gradient(135deg,#9cbec4,#547d91 52%,#1d2937)"},
   {id:"23",title:"The Nights",artist:"Avicii",album:"Stories",src:"",art:"sun",cover:"linear-gradient(135deg,#f7c37a,#e27b54 52%,#513d60)"},
   {id:"24",title:"Waiting for Love",artist:"Avicii",album:"Stories",src:"",art:"heart",cover:"linear-gradient(135deg,#e5bd82,#b96d62 52%,#3e3855)"},
-  {id:"25",title:"You're Not Alone",artist:"Artist to confirm",album:"Album to confirm",src:"",art:"moon",cover:"linear-gradient(135deg,#a7b9c9,#697a9b 52%,#20243a)"},
+  {id:"25",title:"You're Not Alone",artist:"Michael Jackson",album:"HIStory: Past, Present and Future, Book I",src:"",art:"moon",cover:"linear-gradient(135deg,#a7b9c9,#697a9b 52%,#20243a)"},
 ];
 function CoverArt({track}:{track:Track}){
   const glyph = track.art;
