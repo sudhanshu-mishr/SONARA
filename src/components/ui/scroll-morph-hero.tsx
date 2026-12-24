@@ -43,6 +43,7 @@ export default function ScrollMorphHero({tracks,onSelect,currentId}:{tracks:Hero
   useEffect(()=>{const el=ref.current;if(!el)return;const obs=new ResizeObserver(entries=>{const r=entries[0]?.contentRect;if(r)setSize({width:r.width,height:r.height});});obs.observe(el);return()=>obs.disconnect();},[]);
   const items=useMemo(()=>tracks,[tracks]);
   const hint=useTransform(smooth,[0,.2,.44,.75,1],[1,1,.7,0,0]);
+  const bottomOpacity=useTransform(smooth,[.5,.78,1],[0,1,1]);
   return <section ref={ref} className="relative h-[185vh] md:h-[200vh]">
     <div className="sticky top-0 flex h-screen min-h-[620px] flex-col items-center justify-center overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(215,255,100,.075),transparent_48%)]"/>
@@ -53,7 +54,7 @@ export default function ScrollMorphHero({tracks,onSelect,currentId}:{tracks:Hero
       <div className="relative h-[min(72vh,650px)] w-full max-w-[1280px]">
         {items.map((track,i)=><MorphCard key={track.id} track={track} index={i} total={items.length} progress={smooth} width={size.width} height={size.height} onSelect={onSelect} active={currentId===track.id}/>)}
       </div>
-      <motion.p style={{opacity:useTransform(smooth,[.5,.78,1],[0,1,1])}} className="absolute bottom-8 font-mono text-[9px] uppercase tracking-[.25em] text-zinc-600">Every song has a story · scroll to explore</motion.p>
+      <motion.p style={{opacity:bottomOpacity}} className="absolute bottom-8 font-mono text-[9px] uppercase tracking-[.25em] text-zinc-600">Every song has a story · scroll to explore</motion.p>
     </div>
   </section>;
 }
