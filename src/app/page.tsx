@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { AudioLines, Heart, Pause, Play, Repeat2, Shuffle, SkipBack, SkipForward, Volume2 } from "lucide-react";
+import { AudioLines, Heart, Pause, Play, Repeat2, Shuffle, SkipBack, SkipForward, Volume2, Youtube, ExternalLink } from "lucide-react";
 import ScrollMorphHero from "@/components/ui/scroll-morph-hero";
 
 type Track = { id: string; title: string; artist: string; album: string; src: string; cover: string };
@@ -86,6 +86,11 @@ export default function Home() {
   const [progress,setProgress] = useState(0);
   const [duration,setDuration] = useState(0);
   const [volume,setVolume] = useState(72);
+  const [youtubeOpen,setYoutubeOpen] = useState(false);
+  // Populate with verified video IDs: { "track-id": "youtube-video-id" }
+  const youtubeVideoIds: Record<string,string> = {};
+  const youtubeId = youtubeVideoIds[track.id];
+  const youtubeSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent(track.title + " " + track.artist + " official audio");
   const audioRef = useRef<HTMLAudioElement>(null);
   const track = tracks[current];
   const likedTracks = useMemo(()=>tracks.filter(t=>liked.includes(t.id)),[liked]);
@@ -119,7 +124,7 @@ export default function Home() {
   };
 
   return <main className="min-h-screen overflow-hidden bg-black pb-32 text-white">
-    <audio ref={audioRef} onTimeUpdate={e=>setProgress(e.currentTarget.currentTime)} onLoadedMetadata={e=>setDuration(e.currentTarget.duration)} onEnded={()=>repeat?(audioRef.current&&(audioRef.current.currentTime=0,audioRef.current.play())):next()}/>
+
     <header className="sticky top-0 z-30 border-b border-white/10 bg-black/95 backdrop-blur-xl">
       <div className="mx-auto flex h-[68px] max-w-[1680px] items-center justify-between gap-5 px-5 md:px-8">
         <a href="#" className="flex shrink-0 items-center gap-2.5 text-[25px] font-black tracking-[-.09em]"><span className="grid h-8 w-8 place-items-center rounded-md bg-white text-black"><AudioLines size={19}/></span>SONARA</a>
@@ -173,16 +178,25 @@ export default function Home() {
       {likedTracks.length>0&&<p className="mt-7 text-center font-mono text-[9px] uppercase tracking-[.25em] text-zinc-600">{likedTracks.length} saved to your heart</p>}
     </section>
 
+    <section className="relative mx-auto mt-12 min-h-[390px] max-w-[1680px] overflow-hidden border-t border-white/10 bg-[#202020] px-6 py-12 md:px-12 md:py-16">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_50%,rgba(211,0,132,.55),transparent_35%),radial-gradient(ellipse_at_72%_80%,rgba(88,30,210,.6),transparent_34%)]"/>
+      <div className="relative z-10 max-w-2xl"><p className="font-mono text-[10px] uppercase tracking-[.3em] text-pink-300">Pass it on · SONARA</p><h2 className="mt-5 text-5xl font-black leading-[.98] tracking-[-.055em] md:text-7xl">Music connects people.</h2><p className="mt-2 text-3xl font-light text-zinc-200 md:text-5xl">One song to another.</p><a href="#mixes" className="mt-8 inline-flex items-center gap-3 text-sm font-extrabold uppercase tracking-wide hover:text-pink-300"><ExternalLink size={22}/> Explore the channels</a></div>
+      <div className="pointer-events-none absolute -bottom-10 right-[4%] text-[230px] leading-none drop-shadow-[0_20px_45px_rgba(0,0,0,.4)] md:right-[12%] md:text-[330px]" aria-label="Colorful cat illustration">🐈‍⬛</div>
+      <div className="pointer-events-none absolute bottom-10 right-[34%] rotate-12 text-7xl text-yellow-300">✦</div><div className="pointer-events-none absolute right-[8%] top-12 -rotate-12 text-7xl text-pink-300">♫</div>
+    </section>
     <footer id="about" className="mx-auto max-w-[1680px] border-t border-white/10 px-5 py-8 text-center md:px-8"><p className="font-mono text-[9px] uppercase tracking-[.25em] text-zinc-600">SONARA · Sudhanshu's personal soundtrack · Made for the love of music</p></footer>
-
-    <motion.div initial={{y:100,opacity:0}} animate={{y:0,opacity:1}} className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/15 bg-black/95 px-3 py-3 shadow-[0_-12px_45px_rgba(0,0,0,.55)] backdrop-blur-2xl md:px-6">
+    {youtubeOpen && <div className="fixed bottom-[82px] right-4 z-50 w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-xl border border-white/15 bg-[#111] p-3 shadow-2xl">
+      <div className="mb-2 flex items-center justify-between"><div><p className="text-xs font-bold">{track.title}</p><p className="text-[10px] text-zinc-500">{track.artist}</p></div><button onClick={()=>setYoutubeOpen(false)} className="text-xs text-zinc-400">CLOSE ×</button></div>
+      {youtubeId ? <iframe className="aspect-video w-full rounded-lg" src={"https://www.youtube-nocookie.com/embed/" + youtubeId + "?autoplay=1&rel=0"} title={track.title + " on YouTube"} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/> : <div className="rounded-lg border border-white/10 bg-white/[.04] p-4"><p className="text-xs leading-5 text-zinc-300">This song needs its verified YouTube video ID before it can play inside SONARA.</p><a href={youtubeSearch} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-md bg-white px-3 py-2 text-[10px] font-bold text-black"><Youtube size={14}/> Find this song on YouTube</a></div>}
+    </div>}
+    <motion.div initial={{y:100,opacity:0}} animate={{y:0,opacity:1}} className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/15 bg-black px-3 py-3 shadow-[0_-12px_45px_rgba(0,0,0,.55)] md:px-6">
       <div className="mx-auto flex max-w-[1680px] items-center gap-3 md:gap-5">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-md" style={{background:track.cover}}><AudioLines size={19}/></span>
-        <span className="hidden min-w-0 w-48 sm:block"><span className="block truncate text-xs font-extrabold">{track.title}</span><span className="mt-1 block truncate text-[10px] text-zinc-500">{track.artist}</span></span>
-        <button aria-label="Like current song" onClick={()=>toggleLike(track.id)} className={liked.includes(track.id)?"text-[#d7ff64]":"text-zinc-500 hover:text-white"}><Heart size={16} fill={liked.includes(track.id)?"currentColor":"none"}/></button>
-        <div className="flex flex-1 items-center justify-center gap-4"><button aria-label="Shuffle" onClick={()=>setShuffle(!shuffle)} className={shuffle?"text-[#d7ff64]":"text-zinc-500"}><Shuffle size={15}/></button><button aria-label="Previous" onClick={previous} className="text-zinc-200 hover:text-white"><SkipBack size={18} fill="currentColor"/></button><button aria-label={playing?"Pause":"Play"} disabled={!track.src} onClick={()=>setPlaying(!playing)} className="grid h-10 w-10 place-items-center rounded-full bg-white text-black disabled:cursor-not-allowed disabled:opacity-40">{playing?<Pause size={15} fill="currentColor"/>:<Play size={15} fill="currentColor"/>}</button><button aria-label="Next" onClick={next} className="text-zinc-200 hover:text-white"><SkipForward size={18} fill="currentColor"/></button><button aria-label="Repeat" onClick={()=>setRepeat(!repeat)} className={repeat?"text-[#d7ff64]":"text-zinc-500"}><Repeat2 size={15}/></button></div>
-        <div className="hidden w-48 items-center gap-2 lg:flex"><span className="font-mono text-[9px] text-zinc-500">{formatTime(progress)}</span><input aria-label="Playback progress" type="range" min="0" max={duration||100} value={Math.min(progress,duration||100)} onChange={e=>{const v=Number(e.target.value);setProgress(v);if(audioRef.current)audioRef.current.currentTime=v;}} className="h-1 min-w-0 flex-1 accent-white"/><span className="font-mono text-[9px] text-zinc-500">{formatTime(duration)}</span></div>
-        <div className="hidden items-center gap-2 md:flex"><Volume2 size={15} className="text-zinc-500"/><input aria-label="Volume" type="range" min="0" max="100" value={volume} onChange={e=>setVolume(Number(e.target.value))} className="w-16 accent-white"/></div>
+        <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-sm" style={{background:track.cover}}><AudioLines size={19}/></span>
+        <span className="min-w-0 w-36 sm:w-52"><span className="block truncate text-xs font-extrabold">{track.title}</span><span className="mt-1 block truncate text-[10px] text-zinc-500">{track.artist}</span></span>
+        <button aria-label="Like current song" onClick={()=>toggleLike(track.id)} className={liked.includes(track.id)?"text-pink-400":"text-zinc-500 hover:text-white"}><Heart size={19} fill={liked.includes(track.id)?"currentColor":"none"}/></button>
+        <div className="flex flex-1 items-center justify-center gap-4"><button aria-label="Previous" onClick={previous} className="text-zinc-300 hover:text-white"><SkipBack size={19} fill="currentColor"/></button><button aria-label="Open YouTube player" onClick={()=>setYoutubeOpen(v=>!v)} className="grid h-11 w-11 place-items-center rounded-full bg-white text-black transition hover:scale-105"><Play size={17} fill="currentColor"/></button><button aria-label="Next" onClick={next} className="text-zinc-300 hover:text-white"><SkipForward size={19} fill="currentColor"/></button></div>
+        <button aria-label="Open YouTube player" onClick={()=>setYoutubeOpen(v=>!v)} className="text-zinc-400 hover:text-white"><Youtube size={21}/></button>
+        <a href={youtubeSearch} target="_blank" rel="noreferrer" aria-label="Find current song on YouTube" className="hidden text-zinc-500 hover:text-white md:block"><ExternalLink size={17}/></a>
       </div>
     </motion.div>
   </main>;
