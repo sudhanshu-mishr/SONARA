@@ -34,6 +34,16 @@ const tracks: Track[] = [
   {id:"25",title:"You're Not Alone",artist:"Michael Jackson",album:"HIStory: Past, Present and Future, Book I",src:"",cover:"linear-gradient(135deg,#a7b9c9,#697a9b 52%,#20243a)"},
 ];
 
+// Curated by sound and style; some artists naturally cross genre boundaries.
+const sections = [
+  { title: "Rock & Alternative", note: "Guitar anthems, classic rock and alternative", ids: ["2","3","5","6","12","16","19","21","22"] },
+  { title: "Pop & Pop-Rock", note: "Big hooks, heartfelt choruses and pop favourites", ids: ["1","4","7","8","10","11","17","25"] },
+  { title: "Folk & Singer-Songwriter", note: "Stories, words and songs that stay with you", ids: ["13","14","15"] },
+  { title: "Electronic & Dance", note: "Melody-driven festival energy", ids: ["23","24"] },
+  { title: "Indie Pop", note: "A little nostalgia with a modern edge", ids: ["20"] },
+  { title: "Timeless Classics", note: "Evergreen voices and old-school romance", ids: ["9","18"] },
+];
+
 const formatTime = (seconds: number) => Number.isFinite(seconds) ? Math.floor(seconds/60)+":"+String(Math.floor(seconds%60)).padStart(2,"0") : "0:00";
 
 export default function Home() {
@@ -80,14 +90,29 @@ export default function Home() {
 
     <section id="songs" className="relative mx-auto max-w-[1160px] px-6 pb-20 pt-6 md:px-12">
       <div className="mb-8 flex items-end justify-between border-b border-white/10 pb-5"><div><p className="mb-2 font-mono text-[9px] uppercase tracking-[.3em] text-[#d7ff64]">The playlist</p><h2 className="text-3xl font-semibold tracking-[-.05em] md:text-4xl">Songs I love<span className="text-[#d7ff64]">.</span></h2></div><span className="font-mono text-[10px] text-zinc-600">{tracks.length.toString().padStart(2,"0")} TRACKS</span></div>
-      <div className="grid gap-2 md:grid-cols-2">
-        {tracks.map((t,i)=><motion.button layout key={t.id} onClick={()=>selectTrack(t.id)} className={track.id===t.id?"group flex min-w-0 items-center gap-4 rounded-xl border border-[#d7ff64]/25 bg-[#d7ff64]/[.055] p-3 text-left":"group flex min-w-0 items-center gap-4 rounded-xl border border-transparent p-3 text-left transition-colors hover:border-white/10 hover:bg-white/[.025]"}>
-          <span className="w-5 shrink-0 text-center font-mono text-[10px] text-zinc-600">{String(i+1).padStart(2,"0")}</span>
-          <span className="h-12 w-12 shrink-0 overflow-hidden rounded-lg shadow-lg" style={{background:t.cover}}><span className="grid h-full w-full place-items-center bg-black/10 text-white/80"><AudioLines size={17}/></span></span>
-          <span className="min-w-0 flex-1"><span className="block truncate text-xs font-bold text-zinc-100">{t.title}</span><span className="mt-1 block truncate text-[10px] text-zinc-500">{t.artist}</span></span>
-          <span onClick={e=>{e.stopPropagation();toggleLike(t.id);}} className={liked.includes(t.id)?"px-2 text-[#d7ff64]":"px-2 text-zinc-700 transition-colors hover:text-white"}><Heart size={15} fill={liked.includes(t.id)?"currentColor":"none"}/></span>
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/[.05] text-zinc-300 transition-colors group-hover:bg-[#d7ff64] group-hover:text-black">{track.id===t.id&&playing?<Pause size={13}/>:<Play size={13} fill="currentColor"/>}</span>
-        </motion.button>)}
+      <div className="space-y-12">
+        {sections.map((section)=><div key={section.title}>
+          <div className="mb-4 flex items-end justify-between gap-4">
+            <div>
+              <h3 className="text-xl font-semibold tracking-[-.04em] md:text-2xl">{section.title}<span className="text-[#d7ff64]">.</span></h3>
+              <p className="mt-1 text-[11px] text-zinc-600">{section.note}</p>
+            </div>
+            <span className="shrink-0 font-mono text-[9px] tracking-[.18em] text-zinc-700">{section.ids.length.toString().padStart(2,"0")} TRACKS</span>
+          </div>
+          <div className="grid gap-2 md:grid-cols-2">
+            {section.ids.map((id)=>{
+              const t=tracks.find(item=>item.id===id)!;
+              const i=tracks.findIndex(item=>item.id===id);
+              return <motion.button layout key={t.id} onClick={()=>selectTrack(t.id)} className={track.id===t.id?"group flex min-w-0 items-center gap-4 rounded-xl border border-[#d7ff64]/25 bg-[#d7ff64]/[.055] p-3 text-left":"group flex min-w-0 items-center gap-4 rounded-xl border border-transparent p-3 text-left transition-colors hover:border-white/10 hover:bg-white/[.025]"}>
+                <span className="w-5 shrink-0 text-center font-mono text-[10px] text-zinc-600">{String(i+1).padStart(2,"0")}</span>
+                <span className="h-12 w-12 shrink-0 overflow-hidden rounded-lg shadow-lg" style={{background:t.cover}}><span className="grid h-full w-full place-items-center bg-black/10 text-white/80"><AudioLines size={17}/></span></span>
+                <span className="min-w-0 flex-1"><span className="block truncate text-xs font-bold text-zinc-100">{t.title}</span><span className="mt-1 block truncate text-[10px] text-zinc-500">{t.artist}</span></span>
+                <span onClick={e=>{e.stopPropagation();toggleLike(t.id);}} className={liked.includes(t.id)?"px-2 text-[#d7ff64]":"px-2 text-zinc-700 transition-colors hover:text-white"}><Heart size={15} fill={liked.includes(t.id)?"currentColor":"none"}/></span>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/[.05] text-zinc-300 transition-colors group-hover:bg-[#d7ff64] group-hover:text-black">{track.id===t.id&&playing?<Pause size={13}/>:<Play size={13} fill="currentColor"/>}</span>
+              </motion.button>;
+            })}
+          </div>
+        </div>)}
       </div>
       {likedTracks.length>0&&<p className="mt-7 text-center font-mono text-[9px] uppercase tracking-[.25em] text-zinc-700">{likedTracks.length} saved to your heart</p>}
     </section>
