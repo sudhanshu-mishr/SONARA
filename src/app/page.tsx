@@ -87,12 +87,12 @@ export default function Home() {
   const [duration,setDuration] = useState(0);
   const [volume,setVolume] = useState(72);
   const [youtubeOpen,setYoutubeOpen] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const track = tracks[current];
   // Populate with verified video IDs: { "track-id": "youtube-video-id" }
   const youtubeVideoIds: Record<string,string> = {};
   const youtubeId = youtubeVideoIds[track.id];
   const youtubeSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent(track.title + " " + track.artist + " official audio");
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const track = tracks[current];
   const likedTracks = useMemo(()=>tracks.filter(t=>liked.includes(t.id)),[liked]);
 
   useEffect(()=>{ if(audioRef.current) audioRef.current.volume=volume/100; },[volume]);
