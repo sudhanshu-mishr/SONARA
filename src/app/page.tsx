@@ -76,13 +76,41 @@ const sections = [
 ]
 
 const youtubeVideoIds: Record<string,string> = {
-  "2": "1w7OgIMMRc4", // Guns N' Roses - Sweet Child O' Mine
-  "3": "Rbm6GXllBiw", // Guns N' Roses - Paradise City
-  "5": "A_MjCqQoLLA", // The Beatles - Hey Jude
-  "10": "4fndeDfaWCg", // Backstreet Boys - I Want It That Way
-  "11": "6M6samPEMpM", // Backstreet Boys - Everybody (Backstreet's Back)
-  "49": "8SbUC-UaAxE", // Guns N' Roses - November Rain
+  "1":"OpQFFLBMEPI",
+  "2":"1w7OgIMMRc4",
+  "3":"Rbm6GXllBiw",
+  "5":"A_MjCqQoLLA",
+  "10":"4fndeDfaWCg",
+  "11":"6M6samPEMpM",
+  "14":"MGxjIBEZvx0",
+  "16":"o1tj2zJ2Wvg",
+  "25":"pAyKJAtDNCw",
+  "27":"OMOGaugKpzs",
+  "28":"LYU-8IFcDPw",
+  "30":"hTWKbfoikeg",
+  "31":"2ZBtPf7FOoM",
+  "32":"v2AC41dglnM",
+  "33":"f4Mc-NYPHaQ",
+  "34":"djV11Xbc914",
+  "36":"Zi_XLOBDo_Yk",
+  "39":"QNJL6nfu__Q",
+  "40":"syFZfO_wfMQ",
+  "41":"H5v3kku4y6Q",
+  "42":"hLQl3WQQoQ0",
+  "43":"dvgZkm1xWPE",
+  "44":"wp43OdtAAkM",
+  "45":"mWRsgZuwf_8",
+  "46":"2Vv-BfVoq4g",
+  "47":"SlPhMPnQ58k",
+  "48":"qN4ooNx77u0",
+  "49":"8SbUC-UaAxE",
+  "50":"kijpcUv-b8M",
+  "52":"lcOxhH8N3Bo",
+  "53":"8sgycukafqQ",
+  "54":"QDYfEBY9NM4",
+  "56":"NdYWuo9OFAw",
 };
+
 
 const formatTime = (seconds: number) => Number.isFinite(seconds) ? Math.floor(seconds/60)+":"+String(Math.floor(seconds%60)).padStart(2,"0") : "0:00";
 
@@ -98,10 +126,8 @@ export default function Home() {
   const [youtubeOpen,setYoutubeOpen] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const track = tracks[current];
-  // Populate with verified video IDs: { "track-id": "youtube-video-id" }
-  const youtubeVideoIds: Record<string,string> = {};
   const youtubeId = youtubeVideoIds[track.id];
-  const youtubeSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent(track.title + " " + track.artist + " official audio");
+
   const likedTracks = useMemo(()=>tracks.filter(t=>liked.includes(t.id)),[liked]);
 
   useEffect(()=>{ if(audioRef.current) audioRef.current.volume=volume/100; },[volume]);
@@ -113,7 +139,7 @@ export default function Home() {
   },[current,track.src]);
   useEffect(()=>{const audio=audioRef.current;if(!audio)return;if(playing&&track.src)audio.play().catch(()=>setPlaying(false));else audio.pause();},[playing,track.src]);
 
-  const selectTrack=(id:string)=>{const i=tracks.findIndex(t=>t.id===id);if(i>=0){const selected=tracks[i];setCurrent(i);setProgress(0);setPlaying(false);const videoId=youtubeVideoIds[id];if(videoId){setYoutubeOpen(true);}else{setYoutubeOpen(false);window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(selected.title+" "+selected.artist+" official audio"),"_blank","noopener,noreferrer");}}};
+  const selectTrack=(id:string)=>{const i=tracks.findIndex(t=>t.id===id);if(i>=0){setCurrent(i);setProgress(0);setPlaying(false);setYoutubeOpen(true);}};
   const next=()=>{const i=shuffle?Math.floor(Math.random()*tracks.length):(current+1)%tracks.length;selectTrack(tracks[i].id);};
   const previous=()=>{if(audioRef.current&&audioRef.current.currentTime>3){audioRef.current.currentTime=0;return;}selectTrack(tracks[(current-1+tracks.length)%tracks.length].id);};
   const toggleLike=(id:string)=>setLiked(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
@@ -196,16 +222,16 @@ export default function Home() {
     <footer id="about" className="mx-auto max-w-[1680px] border-t border-white/10 px-5 py-8 text-center md:px-8"><p className="font-mono text-[9px] uppercase tracking-[.25em] text-zinc-600">SONARA · Sudhanshu's personal soundtrack · Made for the love of music</p></footer>
     {youtubeOpen && <div className="fixed bottom-[82px] right-4 z-50 w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-xl border border-white/15 bg-[#111] p-3 shadow-2xl">
       <div className="mb-2 flex items-center justify-between"><div><p className="text-xs font-bold">{track.title}</p><p className="text-[10px] text-zinc-500">{track.artist}</p></div><button onClick={()=>setYoutubeOpen(false)} className="text-xs text-zinc-400">CLOSE ×</button></div>
-      {youtubeId && <iframe className="aspect-video w-full rounded-lg" src={"https://www.youtube-nocookie.com/embed/" + youtubeId + "?autoplay=1&rel=0"} title={track.title + " on YouTube"} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/>}
+      {youtubeId ? <iframe className="aspect-video w-full rounded-lg" src={"https://www.youtube-nocookie.com/embed/" + youtubeId + "?autoplay=1&rel=0"} title={track.title + " on YouTube"} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/> : <div className="rounded-lg border border-white/10 bg-white/[.04] p-4 text-xs text-zinc-300">The embedded video for this track has not been matched yet. No external tab will be opened.</div>}
     </div>}
     <motion.div initial={{y:100,opacity:0}} animate={{y:0,opacity:1}} className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/15 bg-black px-3 py-3 shadow-[0_-12px_45px_rgba(0,0,0,.55)] md:px-6">
       <div className="mx-auto flex max-w-[1680px] items-center gap-3 md:gap-5">
         <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-sm" style={{background:track.cover}}><AudioLines size={19}/></span>
         <span className="min-w-0 w-36 sm:w-52"><span className="block truncate text-xs font-extrabold">{track.title}</span><span className="mt-1 block truncate text-[10px] text-zinc-500">{track.artist}</span></span>
         <button aria-label="Like current song" onClick={()=>toggleLike(track.id)} className={liked.includes(track.id)?"text-pink-400":"text-zinc-500 hover:text-white"}><Heart size={19} fill={liked.includes(track.id)?"currentColor":"none"}/></button>
-        <div className="flex flex-1 items-center justify-center gap-4"><button aria-label="Previous" onClick={previous} className="text-zinc-300 hover:text-white"><SkipBack size={19} fill="currentColor"/></button><button aria-label="Open YouTube player" onClick={()=>{if(youtubeId){setYoutubeOpen(v=>!v);}else{window.open(youtubeSearch,"_blank","noopener,noreferrer");}}} className="grid h-11 w-11 place-items-center rounded-full bg-white text-black transition hover:scale-105"><Play size={17} fill="currentColor"/></button><button aria-label="Next" onClick={next} className="text-zinc-300 hover:text-white"><SkipForward size={19} fill="currentColor"/></button></div>
+        <div className="flex flex-1 items-center justify-center gap-4"><button aria-label="Previous" onClick={previous} className="text-zinc-300 hover:text-white"><SkipBack size={19} fill="currentColor"/></button><button aria-label="Open YouTube player" onClick={()=>setYoutubeOpen(v=>!v)} className="grid h-11 w-11 place-items-center rounded-full bg-white text-black transition hover:scale-105"><Play size={17} fill="currentColor"/></button><button aria-label="Next" onClick={next} className="text-zinc-300 hover:text-white"><SkipForward size={19} fill="currentColor"/></button></div>
         <button aria-label="Open YouTube player" onClick={()=>{if(youtubeId){setYoutubeOpen(v=>!v);}else{window.open(youtubeSearch,"_blank","noopener,noreferrer");}}} className="text-zinc-400 hover:text-white"><Youtube size={21}/></button>
-        <a href={youtubeSearch} target="_blank" rel="noreferrer" aria-label="Find current song on YouTube" className="hidden text-zinc-500 hover:text-white md:block"><ExternalLink size={17}/></a>
+
       </div>
     </motion.div>
   </main>;
