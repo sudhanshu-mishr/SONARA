@@ -185,6 +185,7 @@ const youtubeVideoIds: Record<string,string> = {
   "54":"QDYfEBY9NM4",      // The Beatles - Let It Be
   "55":"-tJYN-eG1zk",       // Queen - We Will Rock You
   "56":"NdYWuo9OFAw",      // Goo Goo Dolls - Iris
+  "57":"qVHaXD7zHDQ", // Phir Kabhi - Arijit Singh, T-Series official
   "59":"_vFaCY9XaIQ",      // Tum Tak - Raanjhanaa
   "60":"DEatLVqGuTo",       // Abhi Kuch Dino Se - official audio
   "61":"a9Hxkc9YxGE",       // Bulleya - Sultan
