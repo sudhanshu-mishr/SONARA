@@ -230,7 +230,7 @@ export default function Home() {
 
     <section className="mx-auto max-w-[1680px] px-5 pb-7 pt-10 md:px-8 md:pt-14">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div><p className="mb-3 font-mono text-[10px] uppercase tracking-[.3em] text-[#d7ff64]">A personal soundtrack · Curated by Sudhanshu</p><h1 className="font-serif text-[clamp(2.8rem,6vw,5.8rem)] leading-[.98] tracking-[-.055em]">Human-picked.<br/><span className="italic text-zinc-400">Personally loved.</span></h1><p className="mt-4 text-sm text-zinc-400">No algorithms. No noise. Just the songs I keep coming back to.</p></div>
+        <div><p className="mb-3 font-mono text-[10px] uppercase tracking-[.3em] text-[#d7ff64]">A personal soundtrack · Sudhanshu’s favourites</p><h1 className="font-serif text-[clamp(2.8rem,6vw,5.8rem)] leading-[.98] tracking-[-.055em]">Sudhanshu’s favs.<br/><span className="italic text-zinc-400">If you’re seeing this,</span></h1><p className="mt-4 text-sm text-zinc-400">you’re one of them too.</p></div>
         <div className="flex items-center gap-5 pb-1"><div><p className="font-mono text-3xl font-bold">{tracks.length}</p><p className="mt-1 text-[9px] uppercase tracking-[.2em] text-zinc-500">Favourite songs</p></div><div className="h-10 w-px bg-white/15"/><div><p className="font-mono text-3xl font-bold">{sections.length}</p><p className="mt-1 text-[9px] uppercase tracking-[.2em] text-zinc-500">Genres</p></div></div>
       </div>
     </section>
