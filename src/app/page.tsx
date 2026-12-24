@@ -331,8 +331,8 @@ export default function Home() {
     { title: "Folk & Singer-Songwriter", subtitle: "Stories that stay with you", count: sections[2].ids.length, icon: "☼", tone: "from-amber-300 via-orange-700 to-stone-950", target: sections[2].title },
     { title: "Electronic & Dance", subtitle: "Melody, movement and energy", count: sections[3].ids.length, icon: "◈", tone: "from-cyan-400 via-blue-700 to-violet-950", target: sections[3].title },
     { title: "Indie Pop", subtitle: "A little nostalgia, a modern edge", count: sections[4].ids.length, icon: "☾", tone: "from-emerald-400 via-teal-700 to-slate-950", target: sections[4].title },
-    { title: "Timeless Classics", subtitle: "Evergreen voices and old-school romance", count: sections[5].ids.length, icon: "♬", tone: "from-yellow-300 via-amber-700 to-stone-950", target: sections[5].title },
-    { title: "Hindi Songs", subtitle: "Bollywood favourites and Hindi indie gems", count: sections[6].ids.length, icon: "♫", tone: "from-amber-400 via-rose-700 to-red-950", target: sections[6].title },
+    { title: "Timeless Classics", subtitle: "Evergreen voices and old-school romance", count: sections[6].ids.length, icon: "♬", tone: "from-yellow-300 via-amber-700 to-stone-950", target: sections[6].title },
+    { title: "Hindi Songs", subtitle: "Bollywood favourites and Hindi indie gems", count: sections[5].ids.length, icon: "♫", tone: "from-amber-400 via-rose-700 to-red-950", target: sections[5].title },
     { title: "2010s Throwbacks", subtitle: "The decade's biggest pop and dance anthems", count: sections[7].ids.length, icon: "✧", tone: "from-pink-400 via-purple-700 to-indigo-950", target: sections[7].title },
     { title: "Justin Bieber Favourites", subtitle: "Bieber's biggest hits and fan favourites", count: sections[8].ids.length, icon: "♥", tone: "from-sky-400 via-blue-700 to-slate-950", target: sections[8].title },
   ];
