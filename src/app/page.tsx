@@ -78,6 +78,41 @@ const tracks: Track[] = [
   {id:"69",title:"Mitwa",artist:"Shafqat Amanat Ali, Shankar Mahadevan & Caralisa Monteiro",album:"Kabhi Alvida Naa Kehna",src:"",cover:"linear-gradient(135deg,#9babc0,#5c6178 55%,#202433)"},
   {id:"70",title:"Jab Tak",artist:"Armaan Malik",album:"M.S. Dhoni: The Untold Story",src:"",cover:"linear-gradient(135deg,#b6a0c8,#5c6178 55%,#202433)"},
   {id:"71",title:"Jeena Jeena",artist:"Atif Aslam",album:"Badlapur",src:"",cover:"linear-gradient(135deg,#c59a75,#5c6178 55%,#202433)"},
+  {id:"72",title:"Call Me Maybe",artist:"Carly Rae Jepsen",album:"Kiss",src:"",cover:"linear-gradient(135deg,#f5a6bd,#bb4779 55%,#381b48)"},
+  {id:"73",title:"On the Floor",artist:"Jennifer Lopez feat. Pitbull",album:"Love?",src:"",cover:"linear-gradient(135deg,#e6b76b,#bd5d3f 55%,#351c35)"},
+  {id:"74",title:"We Found Love",artist:"Rihanna feat. Calvin Harris",album:"Talk That Talk",src:"",cover:"linear-gradient(135deg,#d9c3a0,#b34c4c 55%,#27223d)"},
+  {id:"75",title:"Party Rock Anthem",artist:"LMFAO feat. Lauren Bennett & GoonRock",album:"Sorry for Party Rocking",src:"",cover:"linear-gradient(135deg,#f2c45f,#db633f 55%,#3a1c3c)"},
+  {id:"76",title:"Titanium",artist:"David Guetta feat. Sia",album:"Nothing but the Beat",src:"",cover:"linear-gradient(135deg,#9fc7d9,#526b9e 55%,#20243d)"},
+  {id:"77",title:"Wake Me Up",artist:"Avicii",album:"True",src:"",cover:"linear-gradient(135deg,#f0c37d,#bb7652 55%,#33304b)"},
+  {id:"78",title:"Get Lucky",artist:"Daft Punk feat. Pharrell Williams",album:"Random Access Memories",src:"",cover:"linear-gradient(135deg,#e8c66c,#a66a3c 55%,#27223a)"},
+  {id:"79",title:"Uptown Funk",artist:"Mark Ronson feat. Bruno Mars",album:"Uptown Special",src:"",cover:"linear-gradient(135deg,#e89c61,#a83d37 55%,#291c36)"},
+  {id:"80",title:"Somebody That I Used to Know",artist:"Gotye feat. Kimbra",album:"Making Mirrors",src:"",cover:"linear-gradient(135deg,#a8b8a0,#5d8273 55%,#1e2937)"},
+  {id:"81",title:"Counting Stars",artist:"OneRepublic",album:"Native",src:"",cover:"linear-gradient(135deg,#b7c7a0,#5b8b75 55%,#1f2c3a)"},
+  {id:"82",title:"Royals",artist:"Lorde",album:"Pure Heroine",src:"",cover:"linear-gradient(135deg,#b6a4c9,#6d5c8d 55%,#211d37)"},
+  {id:"83",title:"Shake It Off",artist:"Taylor Swift",album:"1989",src:"",cover:"linear-gradient(135deg,#e6b4c5,#b96b8d 55%,#2a2340)"},
+  {id:"84",title:"Lean On",artist:"Major Lazer & DJ Snake feat. MØ",album:"Peace Is the Mission",src:"",cover:"linear-gradient(135deg,#a2d1c4,#4c9b91 55%,#1b3040)"},
+  {id:"85",title:"Closer",artist:"The Chainsmokers feat. Halsey",album:"Collage",src:"",cover:"linear-gradient(135deg,#e3a5a5,#9d667e 55%,#24213a)"},
+  {id:"86",title:"Shape of You",artist:"Ed Sheeran",album:"÷ (Divide)",src:"",cover:"linear-gradient(135deg,#e9a77e,#bc6b4c 55%,#30243a)"},
+  {id:"87",title:"Despacito",artist:"Luis Fonsi feat. Daddy Yankee",album:"Vida",src:"",cover:"linear-gradient(135deg,#e6b87d,#c56a4a 55%,#3b2440)"},
+  {id:"88",title:"Gangnam Style",artist:"PSY",album:"PSY 6 (Six Rules), Part 1",src:"",cover:"linear-gradient(135deg,#a8b6d6,#596d9e 55%,#201e39)"},
+  {id:"89",title:"Firework",artist:"Katy Perry",album:"Teenage Dream",src:"",cover:"linear-gradient(135deg,#f4b77b,#d46c5e 55%,#3a2344)"},
+  {id:"90",title:"Dynamite",artist:"Taio Cruz",album:"Rokstarr",src:"",cover:"linear-gradient(135deg,#f0c86d,#c87a40 55%,#33233b)"},
+  {id:"91",title:"Moves Like Jagger",artist:"Maroon 5 feat. Christina Aguilera",album:"Hands All Over",src:"",cover:"linear-gradient(135deg,#d8a6a6,#9b5366 55%,#292038)"},
+  {id:"92",title:"Rather Be",artist:"Clean Bandit feat. Jess Glynne",album:"New Eyes",src:"",cover:"linear-gradient(135deg,#a6d0c3,#5c9b8a 55%,#1e2d3b)"},
+  {id:"93",title:"Happy",artist:"Pharrell Williams",album:"G I R L",src:"",cover:"linear-gradient(135deg,#f2d47e,#d68c4c 55%,#3a2b3b)"},
+  {id:"94",title:"Starships",artist:"Nicki Minaj",album:"Pink Friday: Roman Reloaded",src:"",cover:"linear-gradient(135deg,#d6a4d5,#8c5d9c 55%,#211d3c)"},
+  {id:"95",title:"Price Tag",artist:"Jessie J feat. B.o.B",album:"Who You Are",src:"",cover:"linear-gradient(135deg,#e6c28d,#bd8a5b 55%,#29253b)"},
+  {id:"96",title:"Super Bass",artist:"Nicki Minaj",album:"Pink Friday",src:"",cover:"linear-gradient(135deg,#e6a0c2,#b54c88 55%,#291d3d)"},
+  {id:"97",title:"Baby",artist:"Justin Bieber feat. Ludacris",album:"My World 2.0",src:"",cover:"linear-gradient(135deg,#b7cce5,#647da8 55%,#20253e)"},
+  {id:"98",title:"Sorry",artist:"Justin Bieber",album:"Purpose",src:"",cover:"linear-gradient(135deg,#f0b98b,#bb755e 55%,#34243e)"},
+  {id:"99",title:"Love Yourself",artist:"Justin Bieber",album:"Purpose",src:"",cover:"linear-gradient(135deg,#d8c4a3,#9c8b76 55%,#29243a)"},
+  {id:"100",title:"What Do You Mean?",artist:"Justin Bieber",album:"Purpose",src:"",cover:"linear-gradient(135deg,#a7c5d4,#607f9c 55%,#20263d)"},
+  {id:"101",title:"Beauty and a Beat",artist:"Justin Bieber feat. Nicki Minaj",album:"Believe",src:"",cover:"linear-gradient(135deg,#c3a5dc,#785da6 55%,#211d3b)"},
+  {id:"102",title:"Let Me Love You",artist:"DJ Snake feat. Justin Bieber",album:"Encore",src:"",cover:"linear-gradient(135deg,#e4b0a1,#a95f67 55%,#292039)"},
+  {id:"103",title:"STAY",artist:"The Kid LAROI & Justin Bieber",album:"F*CK LOVE 3: OVER YOU",src:"",cover:"linear-gradient(135deg,#e0a5a0,#a85d71 55%,#28203d)"},
+  {id:"104",title:"Ghost",artist:"Justin Bieber",album:"Justice",src:"",cover:"linear-gradient(135deg,#c4c8d2,#78839c 55%,#24243b)"},
+  {id:"105",title:"Peaches",artist:"Justin Bieber feat. Daniel Caesar & Giveon",album:"Justice",src:"",cover:"linear-gradient(135deg,#e8b08c,#c97b6b 55%,#33243e)"},
+  {id:"106",title:"I Don't Care",artist:"Ed Sheeran & Justin Bieber",album:"No.6 Collaborations Project",src:"",cover:"linear-gradient(135deg,#e6c47d,#a68c56 55%,#29233a)"},
 ];
 
 // Curated by sound and style; some artists naturally cross genre boundaries.
@@ -88,6 +123,8 @@ const sections = [
   { title: "Electronic & Dance", note: "Melody-driven festival energy", ids: ["23","24"] },
   { title: "Indie Pop", note: "A little nostalgia with a modern edge", ids: ["20","38"] },
   { title: "Hindi Songs", note: "Bollywood favourites, indie Hindi gems and songs close to home", ids: ["37","57","58","59","60","61","62","63","64","65","66","67","68","69","70","71"] },
+  { title: "2010s Throwbacks", note: "The pop, dance and radio anthems that defined the decade", ids: ["72","73","74","75","76","77","78","79","80","81","82","83","84","85","86","87","88","89","90","91","92","93","94","95","96"] },
+  { title: "Justin Bieber Favourites", note: "The biggest Bieber-era hits and streaming favourites", ids: ["97","98","99","100","101","102","103","104","105","106"] },
   { title: "Timeless Classics", note: "Evergreen voices and old-school romance", ids: ["9","18"] },
 ]
 
@@ -156,6 +193,41 @@ const youtubeVideoIds: Record<string,string> = {
   "66":"DbiRVNeZPnw",        // BYE - Aditya Bhardwaj
   "69":"ru_5PA8cwkE",        // Mitwa - Kabhi Alvida Naa Kehna
   "71":"AsLPGPs5iQk",        // Jeena Jeena - Badlapur
+  "72":"fWNaR-rxAic", // Call Me Maybe
+  "73":"t4H_Zoh7G5A", // On the Floor
+  "74":"tg00YEETFzg", // We Found Love
+  "75":"KQ6zr6kCPj8", // Party Rock Anthem
+  "76":"JRfuAukYTKg", // Titanium
+  "77":"IcrbM1l_BoI", // Wake Me Up
+  "78":"5NV6Rdv1a3I", // Get Lucky
+  "79":"OPf0YbXqDm0", // Uptown Funk
+  "80":"8UVNT4wvIGY", // Somebody That I Used to Know
+  "81":"hT_nvWreIhg", // Counting Stars
+  "82":"nlcIKh6sBtc", // Royals
+  "83":"nfWlot6h_JM", // Shake It Off
+  "84":"YqeW9_5kURI", // Lean On
+  "85":"PT2_F-1esPk", // Closer
+  "86":"JGwWNGJdvx8", // Shape of You
+  "87":"kJQP7kiw5Fk", // Despacito
+  "88":"9bZkp7q19f0", // Gangnam Style
+  "89":"QGJuMBdaqIw", // Firework
+  "90":"VUjdi5X6Lk", // Dynamite
+  "91":"7CPYoGtI75Q", // Moves Like Jagger
+  "92":"m-M1AtrxztU", // Rather Be
+  "93":"ZbZSe6N_BXs", // Happy
+  "94":"SeIJmciN8mo", // Starships
+  "95":"qMxX-QOV9tI", // Price Tag
+  "96":"4JipHEz53sU", // Super Bass
+  "97":"kffacxfA7G4", // Baby
+  "98":"fRh_vgS2dFE", // Sorry
+  "99":"oyEuk8j8imI", // Love Yourself
+  "100":"DK_0jXPuIr0", // What Do You Mean?
+  "101":"Ys7-6_t7OEQ", // Beauty and a Beat
+  "102":"euCqAq6BRa4", // Let Me Love You
+  "103":"kTJczUoc26U", // STAY
+  "104":"Fp8msa5uYsc", // Ghost
+  "105":"tQ0yjYUFKAE", // Peaches
+  "106":"y83x7MgzWOA", // I Don't Care
   "58":"y_GVDbfaiwQ",        // Dooron Dooron - Paresh Pahuja
   "67":"sFMRqxCexDk",        // Choo Lo - The Local Train
   "68":"M7_iWpkueNw",        // Voh Dekhnay Mein - Ali Zafar
@@ -253,7 +325,7 @@ export default function Home() {
   const toggleLike=(id:string)=>setLiked(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
 
   const genreCards = [
-    { title: "The Main Mix", subtitle: "All 71 favourites, in one place", count: tracks.length, icon: "✦", tone: "from-sky-500 via-blue-700 to-indigo-950", target: "all" },
+    { title: "The Main Mix", subtitle: "All 106 favourites, in one place", count: tracks.length, icon: "✦", tone: "from-sky-500 via-blue-700 to-indigo-950", target: "all" },
     { title: "Rock & Alternative", subtitle: "Guitars, anthems and loud feelings", count: sections[0].ids.length, icon: "⚡", tone: "from-orange-500 via-rose-700 to-zinc-950", target: sections[0].title },
     { title: "Pop & Pop-Rock", subtitle: "Big hooks and unforgettable choruses", count: sections[1].ids.length, icon: "✺", tone: "from-fuchsia-500 via-purple-700 to-indigo-950", target: sections[1].title },
     { title: "Folk & Singer-Songwriter", subtitle: "Stories that stay with you", count: sections[2].ids.length, icon: "☼", tone: "from-amber-300 via-orange-700 to-stone-950", target: sections[2].title },
@@ -261,6 +333,8 @@ export default function Home() {
     { title: "Indie Pop", subtitle: "A little nostalgia, a modern edge", count: sections[4].ids.length, icon: "☾", tone: "from-emerald-400 via-teal-700 to-slate-950", target: sections[4].title },
     { title: "Timeless Classics", subtitle: "Evergreen voices and old-school romance", count: sections[5].ids.length, icon: "♬", tone: "from-yellow-300 via-amber-700 to-stone-950", target: sections[5].title },
     { title: "Hindi Songs", subtitle: "Bollywood favourites and Hindi indie gems", count: sections[6].ids.length, icon: "♫", tone: "from-amber-400 via-rose-700 to-red-950", target: sections[6].title },
+    { title: "2010s Throwbacks", subtitle: "The decade's biggest pop and dance anthems", count: sections[7].ids.length, icon: "✧", tone: "from-pink-400 via-purple-700 to-indigo-950", target: sections[7].title },
+    { title: "Justin Bieber Favourites", subtitle: "Bieber's biggest hits and fan favourites", count: sections[8].ids.length, icon: "♥", tone: "from-sky-400 via-blue-700 to-slate-950", target: sections[8].title },
   ];
   const jumpToGenre = (target: string) => {
     const el = document.getElementById(target === "all" ? "songs" : "genre-" + target);
