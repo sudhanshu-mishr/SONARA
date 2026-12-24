@@ -71,7 +71,7 @@ const sections = [
   { title: "Pop & Pop-Rock", note: "Big hooks, heartfelt choruses and pop favourites", ids: ["1","4","7","8","10","11","17","25","29","34","35","36","37","39","40","41","42","44","46","47","48","52"] },
   { title: "Folk & Singer-Songwriter", note: "Stories, words and songs that stay with you", ids: ["13","14","15"] },
   { title: "Electronic & Dance", note: "Melody-driven festival energy", ids: ["23","24"] },
-  { title: "Indie Pop", note: "A little nostalgia with a modern edge", ids: ["20",38] },
+  { title: "Indie Pop", note: "A little nostalgia with a modern edge", ids: ["20","38"] },
   { title: "Timeless Classics", note: "Evergreen voices and old-school romance", ids: ["9","18"] },
 ]
 
