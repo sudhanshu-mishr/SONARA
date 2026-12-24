@@ -125,24 +125,80 @@ export default function Home() {
   const [duration,setDuration] = useState(0);
   const [volume,setVolume] = useState(72);
   const [youtubeOpen,setYoutubeOpen] = useState(false);
-  const audioRef = useRef<HTMLAudioElement>(null);
+  const [ytReady,setYtReady] = useState(false);
+  const playerRef = useRef<any>(null);
+  const playerMountRef = useRef<HTMLDivElement>(null);
+  const repeatRef = useRef(repeat);
+  const nextRef = useRef<() => void>(()=>{});
   const track = tracks[current];
   const youtubeId = youtubeVideoIds[track.id];
+  repeatRef.current = repeat;
 
   const likedTracks = useMemo(()=>tracks.filter(t=>liked.includes(t.id)),[liked]);
 
-  useEffect(()=>{ if(audioRef.current) audioRef.current.volume=volume/100; },[volume]);
   useEffect(()=>{
-    const audio=audioRef.current;
-    if(!audio) return;
-    if(track.src){audio.src=track.src;if(playing) audio.play().catch(()=>setPlaying(false));}
-    else {audio.pause();setProgress(0);setDuration(0);}
-  },[current,track.src]);
-  useEffect(()=>{const audio=audioRef.current;if(!audio)return;if(playing&&track.src)audio.play().catch(()=>setPlaying(false));else audio.pause();},[playing,track.src]);
+    const w=window as any;
+    let cancelled=false;
+    const setup=()=>{
+      if(cancelled||!playerMountRef.current||playerRef.current||!w.YT?.Player)return;
+      playerRef.current=new w.YT.Player(playerMountRef.current,{
+        width:"100%",height:"100%",videoId:youtubeVideoIds[tracks[current].id]||undefined,
+        playerVars:{autoplay:0,controls:1,rel:0,playsinline:1,modestbranding:1},
+        events:{
+          onReady:()=>setYtReady(true),
+          onStateChange:(event:any)=>{
+            const state=event.data;
+            setPlaying(state===1);
+            if(state===0){
+              if(repeatRef.current){playerRef.current?.seekTo(0,true);playerRef.current?.playVideo();}
+              else nextRef.current();
+            }
+          },
+          onError:()=>setPlaying(false)
+        }
+      });
+    };
+    if(w.YT?.Player) setup();
+    else {
+      const previousReady=w.onYouTubeIframeAPIReady;
+      w.onYouTubeIframeAPIReady=()=>{if(typeof previousReady==="function")previousReady();setup();};
+      if(!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')){
+        const script=document.createElement("script");
+        script.src="https://www.youtube.com/iframe_api";
+        document.head.appendChild(script);
+      }
+    }
+    return ()=>{cancelled=true;try{playerRef.current?.destroy();}catch{}playerRef.current=null;};
+  },[]);
+  useEffect(()=>{
+    const player=playerRef.current;
+    if(!ytReady||!player)return;
+    if(youtubeId){player.loadVideoById(youtubeId);setPlaying(true);setProgress(0);}
+    else {player.stopVideo();setPlaying(false);setProgress(0);setDuration(0);}
+  },[current,ytReady,youtubeId]);
+  useEffect(()=>{
+    if(!ytReady)return;
+    const timer=window.setInterval(()=>{
+      const player=playerRef.current;
+      if(!player)return;
+      try{
+        const now=player.getCurrentTime?.()||0;
+        const total=player.getDuration?.()||0;
+        setProgress(now);
+        setDuration(total);
+      }catch{}
+    },500);
+    return ()=>window.clearInterval(timer);
+  },[ytReady]);
+  useEffect(()=>{if(!ytReady||!playerRef.current)return;if(playing)playerRef.current.playVideo();else playerRef.current.pauseVideo();},[playing,ytReady]);
+  useEffect(()=>{if(ytReady&&playerRef.current)playerRef.current.setVolume(volume);},[volume,ytReady]);
 
-  const selectTrack=(id:string)=>{const i=tracks.findIndex(t=>t.id===id);if(i>=0){setCurrent(i);setProgress(0);setPlaying(false);setYoutubeOpen(true);}};
+  const selectTrack=(id:string)=>{const i=tracks.findIndex(t=>t.id===id);if(i>=0){setCurrent(i);setProgress(0);setPlaying(Boolean(youtubeVideoIds[id]));setYoutubeOpen(true);}};
   const next=()=>{const i=shuffle?Math.floor(Math.random()*tracks.length):(current+1)%tracks.length;selectTrack(tracks[i].id);};
-  const previous=()=>{if(audioRef.current&&audioRef.current.currentTime>3){audioRef.current.currentTime=0;return;}selectTrack(tracks[(current-1+tracks.length)%tracks.length].id);};
+  nextRef.current=next;
+  const previous=()=>{const player=playerRef.current;try{if(player&&player.getCurrentTime()>3){player.seekTo(0,true);player.playVideo();return;}}catch{}selectTrack(tracks[(current-1+tracks.length)%tracks.length].id);};
+  const togglePlayback=()=>{if(!youtubeId||!playerRef.current){setYoutubeOpen(true);return;}setYoutubeOpen(true);if(playing)playerRef.current.pauseVideo();else playerRef.current.playVideo();};
+  const seek=(value:number)=>{setProgress(value);playerRef.current?.seekTo(value,true);};
   const toggleLike=(id:string)=>setLiked(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
 
   const genreCards = [
@@ -221,18 +277,23 @@ export default function Home() {
       <div className="pointer-events-none absolute bottom-10 right-[34%] rotate-12 text-7xl text-yellow-300">✦</div><div className="pointer-events-none absolute right-[8%] top-12 -rotate-12 text-7xl text-pink-300">♫</div>
     </section>
     <footer id="about" className="mx-auto max-w-[1680px] border-t border-white/10 px-5 py-8 text-center md:px-8"><p className="font-mono text-[9px] uppercase tracking-[.25em] text-zinc-600">SONARA · Sudhanshu's personal soundtrack · Made for the love of music</p></footer>
-    {youtubeOpen && <div className="fixed bottom-[82px] right-4 z-50 w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-xl border border-white/15 bg-[#111] p-3 shadow-2xl">
-      <div className="mb-2 flex items-center justify-between"><div><p className="text-xs font-bold">{track.title}</p><p className="text-[10px] text-zinc-500">{track.artist}</p></div><button onClick={()=>setYoutubeOpen(false)} className="text-xs text-zinc-400">CLOSE ×</button></div>
-      {youtubeId ? <iframe className="aspect-video w-full rounded-lg" src={"https://www.youtube-nocookie.com/embed/" + youtubeId + "?autoplay=1&rel=0"} title={track.title + " on YouTube"} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/> : <div className="rounded-lg border border-white/10 bg-white/[.04] p-4 text-xs text-zinc-300">The embedded video for this track has not been matched yet. No external tab will be opened.</div>}
-    </div>}
+    <div className={youtubeOpen?"fixed bottom-[92px] right-4 z-50 w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-xl border border-white/15 bg-[#111] p-3 shadow-2xl":"pointer-events-none fixed bottom-[92px] right-4 z-50 h-0 w-0 overflow-hidden opacity-0"}>
+      <div className="mb-2 flex items-center justify-between"><div><p className="text-xs font-bold">{track.title}</p><p className="text-[10px] text-zinc-500">{track.artist}</p></div><button onClick={()=>setYoutubeOpen(false)} className="text-xs text-zinc-400">HIDE ×</button></div>
+      <div className="aspect-video w-full overflow-hidden rounded-lg bg-black"><div ref={playerMountRef} className="h-full w-full"/></div>
+      {!youtubeId&&<p className="mt-2 text-xs text-zinc-400">An embedded video hasn't been matched to this song yet.</p>}
+    </div>
     <motion.div initial={{y:100,opacity:0}} animate={{y:0,opacity:1}} className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/15 bg-black px-3 py-3 shadow-[0_-12px_45px_rgba(0,0,0,.55)] md:px-6">
       <div className="mx-auto flex max-w-[1680px] items-center gap-3 md:gap-5">
         <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-sm" style={{background:track.cover}}><AudioLines size={19}/></span>
         <span className="min-w-0 w-36 sm:w-52"><span className="block truncate text-xs font-extrabold">{track.title}</span><span className="mt-1 block truncate text-[10px] text-zinc-500">{track.artist}</span></span>
         <button aria-label="Like current song" onClick={()=>toggleLike(track.id)} className={liked.includes(track.id)?"text-pink-400":"text-zinc-500 hover:text-white"}><Heart size={19} fill={liked.includes(track.id)?"currentColor":"none"}/></button>
-        <div className="flex flex-1 items-center justify-center gap-4"><button aria-label="Previous" onClick={previous} className="text-zinc-300 hover:text-white"><SkipBack size={19} fill="currentColor"/></button><button aria-label="Open YouTube player" onClick={()=>setYoutubeOpen(v=>!v)} className="grid h-11 w-11 place-items-center rounded-full bg-white text-black transition hover:scale-105"><Play size={17} fill="currentColor"/></button><button aria-label="Next" onClick={next} className="text-zinc-300 hover:text-white"><SkipForward size={19} fill="currentColor"/></button></div>
-        <button aria-label="Open YouTube player" onClick={()=>setYoutubeOpen(v=>!v)} className="text-zinc-400 hover:text-white"><Youtube size={21}/></button>
-
+        <div className="flex flex-1 items-center justify-center gap-4"><button aria-label="Previous" onClick={previous} className="text-zinc-300 hover:text-white"><SkipBack size={19} fill="currentColor"/></button><button aria-label={playing?"Pause":"Play"} onClick={togglePlayback} className="grid h-11 w-11 place-items-center rounded-full bg-white text-black transition hover:scale-105">{playing?<Pause size={17} fill="currentColor"/>:<Play size={17} fill="currentColor"/>}</button><button aria-label="Next" onClick={next} className="text-zinc-300 hover:text-white"><SkipForward size={19} fill="currentColor"/></button></div>
+        <button aria-label="Show or hide video" onClick={()=>setYoutubeOpen(v=>!v)} className="text-zinc-400 hover:text-white"><Youtube size={21}/></button>
+      </div>
+      <div className="mx-auto mt-2 flex max-w-[1680px] items-center gap-3 px-1">
+        <span className="w-9 text-right font-mono text-[9px] text-zinc-500">{formatTime(progress)}</span>
+        <input aria-label="Seek song" type="range" min={0} max={Math.max(duration,1)} step={1} value={Math.min(progress,duration||0)} onChange={e=>seek(Number(e.target.value))} className="h-1 min-w-0 flex-1 cursor-pointer accent-white" />
+        <span className="w-9 font-mono text-[9px] text-zinc-500">{formatTime(duration)}</span>
       </div>
     </motion.div>
   </main>;
