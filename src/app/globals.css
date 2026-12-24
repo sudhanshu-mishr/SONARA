@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+@import "tailwindcss";
+
+:root{color-scheme:dark;--bg:#090a0c;--panel:#111316;--line:rgba(255,255,255,.09);--muted:#858991;--lime:#d7ff64}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#f4f4f0;font-family:Manrope, sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+::selection{background:#d7ff64;color:#090a0c}
+.noise:before{content:"";pointer-events:none;position:fixed;inset:0;z-index:20;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+.glass{background:rgba(19,21,24,.72);backdrop-filter:blur(24px);border:1px solid var(--line)}
+.hero-glow{background:radial-gradient(ellipse at 52% 44%,rgba(215,255,100,.12),transparent 44%),radial-gradient(ellipse at 80% 12%,rgba(151,116,255,.10),transparent 34%)}
+.cover-art{background:radial-gradient(circle at 50% 45%,#f5d8a2 0 9%,#d28d52 10% 22%,#5b3b33 23% 24%,#151a1b 25% 44%,#08090a 45%);position:relative;overflow:hidden}
+.cover-art:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 34%,rgba(0,0,0,.35));mix-blend-mode:screen}
+.equalizer span{display:block;width:3px;border-radius:3px;background:var(--lime);animation:eq .7s ease-in-out infinite alternate}
+.equalizer span:nth-child(2n){animation-duration:.48s}.equalizer span:nth-child(3n){animation-duration:.9s}
+@keyframes eq{from{height:4px}to{height:18px}}
+.marquee{animation:marquee 28s linear infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.float-a{animation:float 8s ease-in-out infinite}.float-b{animation:float 10s ease-in-out -3s infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(-1deg)}}
+.range{accent-color:var(--lime)}
+::-webkit-scrollbar{width:7px}::-webkit-scrollbar-thumb{background:#30343a;border-radius:10px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
