@@ -148,7 +148,8 @@ export default function Home() {
           onReady:()=>setYtReady(true),
           onStateChange:(event:any)=>{
             const state=event.data;
-            setPlaying(state===1);
+            if(state===1)setPlaying(true);
+            else if(state===0||state===2||state===5)setPlaying(false);
             if(state===0){
               if(repeatRef.current){playerRef.current?.seekTo(0,true);playerRef.current?.playVideo();}
               else nextRef.current();
@@ -277,7 +278,7 @@ export default function Home() {
       <div className="pointer-events-none absolute bottom-10 right-[34%] rotate-12 text-7xl text-yellow-300">✦</div><div className="pointer-events-none absolute right-[8%] top-12 -rotate-12 text-7xl text-pink-300">♫</div>
     </section>
     <footer id="about" className="mx-auto max-w-[1680px] border-t border-white/10 px-5 py-8 text-center md:px-8"><p className="font-mono text-[9px] uppercase tracking-[.25em] text-zinc-600">SONARA · Sudhanshu's personal soundtrack · Made for the love of music</p></footer>
-    <div className={youtubeOpen?"fixed bottom-[92px] right-4 z-50 w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-xl border border-white/15 bg-[#111] p-3 shadow-2xl":"pointer-events-none fixed bottom-[92px] right-4 z-50 h-0 w-0 overflow-hidden opacity-0"}>
+    <div className={youtubeOpen?"fixed bottom-[92px] right-4 z-50 w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-xl border border-white/15 bg-[#111] p-3 shadow-2xl transition-opacity":"pointer-events-none fixed bottom-[92px] right-4 z-50 w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-xl border border-white/15 bg-[#111] p-3 opacity-0 shadow-2xl"}>
       <div className="mb-2 flex items-center justify-between"><div><p className="text-xs font-bold">{track.title}</p><p className="text-[10px] text-zinc-500">{track.artist}</p></div><button onClick={()=>setYoutubeOpen(false)} className="text-xs text-zinc-400">HIDE ×</button></div>
       <div className="aspect-video w-full overflow-hidden rounded-lg bg-black"><div ref={playerMountRef} className="h-full w-full"/></div>
       {!youtubeId&&<p className="mt-2 text-xs text-zinc-400">An embedded video hasn't been matched to this song yet.</p>}
